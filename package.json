@@ -1,0 +1,33 @@
+{
+  "name": "caderno-de-receitas",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "test": "tsx --test tests/*.test.ts",
+    "schema:export": "tsx scripts/export-recipe-schema.ts",
+    "photo:prepare": "tsx scripts/prepare-recipe-photo.ts",
+    "recipes:audit": "tsx scripts/audit-recipe-seo.ts"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sass": "^1.97.0",
+    "server-only": "^0.0.1",
+    "sharp": "0.35.6",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prettier": "^3.7.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,118 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+  padding: 55px 0 65px;
+  &__copy h1 {
+    font-family: var(--font-editorial);
+    font-size: clamp(48px, 5.2vw, 72px);
+    font-weight: 400;
+    line-height: 1.07;
+    letter-spacing: -3px;
+    margin: 24px 0;
+    em {
+      color: var(--accent);
+      font-weight: 400;
+    }
+  }
+  &__description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 390px;
+    margin-bottom: 30px;
+  }
+  &__note {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 30px;
+    font-size: 11px;
+    color: var(--muted);
+    span {
+      font-size: 25px;
+      color: var(--olive);
+    }
+  }
+  &__visual {
+    position: relative;
+    height: 480px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e1c8a5;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 40% 0 0;
+      background: linear-gradient(transparent, #151610b8);
+    }
+  }
+  &__label {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    background: var(--paper);
+    padding: 10px 14px;
+    border-radius: 3px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+  &__caption {
+    position: absolute;
+    z-index: 1;
+    bottom: 28px;
+    left: 28px;
+    right: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    color: white;
+    span {
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+    h2 {
+      font-family: var(--font-editorial);
+      font-size: 31px;
+      margin: 10px 0;
+      font-weight: 400;
+    }
+    p {
+      font-size: 12px;
+      margin: 0;
+    }
+    .hero__arrow {
+      background: white;
+      color: var(--ink);
+      padding: 15px;
+      border-radius: 50%;
+      font-size: 22px;
+    }
+  }
+  @media (max-width: 950px) {
+    gap: 30px;
+    &__visual {
+      height: 420px;
+    }
+  }
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    padding-top: 30px;
+    gap: 30px;
+    &__copy h1 {
+      font-size: 52px;
+    }
+    &__visual {
+      height: 400px;
+    }
+    &__description {
+      font-size: 15px;
+    }
+  }
+}
