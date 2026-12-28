@@ -4,7 +4,7 @@ import { HomeHero } from "@/components/HomeHero";
 import { RecipeCatalog } from "@/components/RecipeCatalog";
 import { KitchenNote } from "@/components/KitchenNote";
 import { JsonLd } from "@/components/JsonLd";
-import { absoluteUrl, siteUrl } from "@/lib/config";
+import { absoluteUrl, siteUrl, siteName } from "@/lib/config";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const recipes = await getRecipes();
@@ -24,17 +24,35 @@ export default async function Home() {
       <RecipeCatalog recipes={recipes} home />
       <KitchenNote />
       {siteUrl && (
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            itemListElement: recipes.map((recipe, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              url: absoluteUrl(recipe.href),
-            })),
-          }}
-        />
+        <>
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": absoluteUrl("/#website"),
+              name: siteName,
+              url: absoluteUrl("/"),
+              inLanguage: "pt-BR",
+              image: {
+                "@type": "ImageObject",
+                url: absoluteUrl("/brand/eros-receitaria.svg"),
+                width: 276,
+                height: 64,
+              },
+            }}
+          />
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              itemListElement: recipes.map((recipe, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                url: absoluteUrl(recipe.href),
+              })),
+            }}
+          />
+        </>
       )}
     </>
   );

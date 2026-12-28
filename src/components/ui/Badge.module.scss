@@ -1,0 +1,23 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: fit-content;
+  padding: 7px 10px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  font-weight: 500;
+  &--neutral {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  &--olive {
+    background: var(--olive-soft);
+    color: var(--olive);
+  }
+  &--accent {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}

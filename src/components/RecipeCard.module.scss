@@ -16,15 +16,11 @@
     &:hover img {
       transform: scale(1.035);
     }
-    > span {
-      position: absolute;
-      bottom: 14px;
-      left: 14px;
-      background: var(--paper);
-      border-radius: 3px;
-      padding: 7px 10px;
-      font-size: 10px;
-    }
+  }
+  &__badge {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
   }
   &__body {
     padding: 19px 1px;

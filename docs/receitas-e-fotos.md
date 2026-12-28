@@ -1,4 +1,4 @@
-# Cadastro de receitas e fotos para o À Mesa
+# Cadastro de receitas e fotos para o Eros Receitaria
 
 O site consome somente `eroschagas/receitas-data`. O GPT organiza a receita; o JSON guarda o conteúdo e aponta para fotos públicas. Nenhuma receita é carregada de um arquivo local do site.
 

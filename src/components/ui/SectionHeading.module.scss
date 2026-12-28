@@ -1,0 +1,25 @@
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-5);
+  &__title {
+    font-family: var(--font-editorial);
+    font-size: clamp(30px, 3.2vw, 40px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin: 12px 0 0;
+  }
+  &__aside {
+    flex-shrink: 0;
+    padding-bottom: 5px;
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+}

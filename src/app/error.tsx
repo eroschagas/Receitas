@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/Button";
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
     <section>
@@ -6,9 +7,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
       <p>
         Houve um problema ao carregar as receitas. Tente novamente em instantes.
       </p>
-      <button className="button" onClick={reset}>
-        Tentar novamente
-      </button>
+      <Button onClick={reset}>Tentar novamente</Button>
     </section>
   );
 }

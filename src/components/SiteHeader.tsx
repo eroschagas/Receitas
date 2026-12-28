@@ -1,23 +1,19 @@
 import Link from "next/link";
+import { BrandLogo } from "./BrandLogo";
+import { RecipeAutocomplete } from "./RecipeAutocomplete";
 import styles from "./SiteHeader.module.scss";
 export const SiteHeader = () => (
   <header className={styles.header}>
     <div className={styles.header__inner}>
-      <Link
-        href="/"
-        className={styles.header__brand}
-        aria-label="À Mesa — início"
-      >
-        <span className={styles.header__mark}>à</span> à mesa
-        <span className={styles.header__dot}>.</span>
-      </Link>
-      <nav aria-label="Navegação principal">
-        <Link href="/receitas">Todas as receitas</Link>
-        <Link href="/receitas?categoria=Sobremesas">Para adoçar</Link>
+      <BrandLogo compact />
+      <div className={styles.header__search}>
+        <RecipeAutocomplete />
+      </div>
+      <nav className={styles.header__nav} aria-label="Navegação principal">
+        <Link href="/receitas">
+          Todas as receitas <span aria-hidden="true">↗</span>
+        </Link>
       </nav>
-      <Link href="/receitas" className={styles.header__explore}>
-        Vamos cozinhar <span aria-hidden="true">↗</span>
-      </Link>
     </div>
   </header>
 );

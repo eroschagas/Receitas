@@ -9,7 +9,7 @@ export const pageMetadata = (
   image?: RecipePhoto,
   imageAlt = title,
 ): Metadata => ({
-  title,
+  title: { absolute: `${title} | ${siteName}` },
   description,
   alternates: { canonical: absoluteUrl(path) },
   robots: {

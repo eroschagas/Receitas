@@ -1,11 +1,10 @@
 import Link from "next/link";
 import styles from "./SiteFooter.module.scss";
+import { BrandLogo } from "./BrandLogo";
 export const SiteFooter = () => (
   <footer className={styles.footer}>
     <div>
-      <Link href="/" className={styles.footer__brand}>
-        à mesa.
-      </Link>
+      <BrandLogo />
       <p>Comida de verdade. Bons momentos.</p>
     </div>
     <p>Um caderno de receitas para o seu dia a dia.</p>

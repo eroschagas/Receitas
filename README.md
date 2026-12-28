@@ -1,6 +1,21 @@
-# À Mesa
+# Eros Receitaria
 
-Site de receitas em português com Next.js App Router, TypeScript, SCSS Modules e renderização no servidor em todas as páginas de conteúdo. O navegador recebe receitas e links no HTML inicial. Apenas a lista de ingredientes marcada usa estado no cliente.
+Site de receitas em português com Next.js App Router, TypeScript, SCSS Modules e renderização no servidor em todas as páginas de conteúdo. O navegador recebe receitas e links no HTML inicial. A lista de ingredientes e o autocomplete usam estado no cliente.
+
+A identidade usa uma logo vetorial em `public/brand/eros-receitaria.svg`, reutilizada por `BrandLogo`, e favicon correspondente. O header fica fixo, com espaço reservado e compensação para âncoras. O autocomplete usa uma API interna de leitura do GitHub, com debounce de 250 ms, cancelamento de requisições antigas e navegação por teclado. O formulário GET continua disponível sem JavaScript.
+
+## Design system
+
+O design system é uma biblioteca de componentes reutilizáveis em `src/components/ui`. Os tokens de cor, tipografia, espaçamento, bordas, foco e movimento ficam em `src/assets/main.scss`. Cada componente possui SCSS local com BEM. Header, catálogo e estados de erro reutilizam esses controles; não existe página de demonstração.
+
+- `Button.tsx`: botão e `ButtonLink`, com variantes primária, secundária e discreta, tamanhos e estado desativado.
+- `TextField.tsx`: input com rótulo, ícones, ações e estados de foco e desativado.
+- `Badge.tsx`: etiquetas informativas com variações de cor.
+- `FilterChip.tsx`: filtros de navegação com estado ativo.
+- `Icon.tsx`: ícones vetoriais padronizados.
+- `SectionHeading.tsx`: título de seção com texto de apoio e conteúdo lateral opcional.
+
+O endpoint `/api/receitas/sugestoes?q=...` retorna até cinco sugestões por nome ou ingrediente a partir de dois caracteres. Ele não grava dados, não expõe credenciais e não deve ser indexado. Não há leitura local de receitas. A consulta completa continua em `/receitas?q=...`, renderizada no servidor.
 
 ## Rodar
 

@@ -1,0 +1,74 @@
+.field {
+  width: 100%;
+  min-width: 0;
+  &__label {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+  &__control {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--control-height);
+    padding: 5px 6px 5px 15px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--motion-fast),
+      box-shadow var(--motion-fast);
+    &:focus-within {
+      border-color: var(--olive);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+  }
+  &__leading {
+    color: var(--muted);
+    display: flex;
+    flex-shrink: 0;
+  }
+  &__input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 9px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    &::placeholder {
+      color: var(--muted);
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    &:focus-visible {
+      outline: 0;
+    }
+    &[role="combobox"]::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+    }
+  }
+  &__control:has(input:disabled) {
+    background: var(--surface-muted);
+  }
+  &__trailing {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  &--compact {
+    .field__control {
+      min-height: 44px;
+      padding: 1px 4px 1px 12px;
+      gap: var(--space-2);
+    }
+    .field__input {
+      padding: 6px 0;
+    }
+  }
+}

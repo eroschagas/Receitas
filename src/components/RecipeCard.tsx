@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Recipe } from "@/domain/recipe";
 import styles from "./RecipeCard.module.scss";
 import { RecipePhoto } from "./RecipePhoto";
+import { Badge } from "./ui/Badge";
 export const RecipeCard = ({ recipe }: { recipe: Recipe }) => (
   <article className={styles.card}>
     <Link href={recipe.href} className={styles.card__image}>
@@ -11,7 +12,7 @@ export const RecipeCard = ({ recipe }: { recipe: Recipe }) => (
         width={620}
         height={460}
       />
-      <span>{recipe.data.category}</span>
+      <Badge className={styles.card__badge}>{recipe.data.category}</Badge>
     </Link>
     <div className={styles.card__body}>
       <div className={styles.card__meta}>

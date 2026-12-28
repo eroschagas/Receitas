@@ -1,0 +1,104 @@
+.results {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+  &__heading {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 18px 12px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    span:last-child {
+      letter-spacing: 0;
+      font-size: 11px;
+    }
+  }
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0 6px;
+    max-height: min(330px, 45dvh);
+    overflow-y: auto;
+  }
+  &__option {
+    border-radius: var(--radius-sm);
+    a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+    }
+    img {
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+    &--active,
+    &:hover {
+      background: var(--surface-muted);
+    }
+  }
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+    strong {
+      font-family: var(--font-editorial);
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    > span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+  }
+  &__message {
+    margin: 0;
+    padding: 14px 18px 22px;
+    font-size: var(--text-sm);
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  &__all {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 18px;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    overflow-wrap: anywhere;
+    &:hover {
+      background: var(--accent-soft);
+    }
+  }
+  &__hint {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 10px;
+    padding: 11px 18px;
+    margin: 0;
+  }
+  @media (max-width: 767px) {
+    top: calc(100% + 9px);
+    &__hint {
+      display: none;
+    }
+  }
+}

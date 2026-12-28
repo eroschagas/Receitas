@@ -3,6 +3,8 @@ import type { Recipe } from "@/domain/recipe";
 import styles from "./RecipeIntro.module.scss";
 import { RecipePhoto } from "./RecipePhoto";
 import { RecipeDetails } from "./RecipeDetails";
+import { ButtonLink } from "./ui/Button";
+import { Icon } from "./ui/Icon";
 export const RecipeIntro = ({ recipe }: { recipe: Recipe }) => (
   <header className={styles.intro}>
     <nav aria-label="Caminho de navegação">
@@ -43,9 +45,9 @@ export const RecipeIntro = ({ recipe }: { recipe: Recipe }) => (
           <p className={styles.intro__time}>Rende {recipe.data.yieldText}.</p>
         )}
         <RecipeDetails recipe={recipe} />
-        <a href="#modo-de-preparo" className="button">
-          Ir para o preparo ↓
-        </a>
+        <ButtonLink href="#modo-de-preparo">
+          Ir para o preparo <Icon name="arrowDown" size={17} />
+        </ButtonLink>
       </div>
       <RecipePhoto
         photo={recipe.photos.select("standard")}

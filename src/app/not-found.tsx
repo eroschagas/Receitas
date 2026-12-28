@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui/Button";
 export default function NotFound() {
   return (
     <section>
@@ -8,9 +8,7 @@ export default function NotFound() {
         Explore as receitas disponíveis e encontre outra coisa gostosa para
         fazer.
       </p>
-      <Link className="button" href="/receitas">
-        Explorar receitas ↗
-      </Link>
+      <ButtonLink href="/receitas">Explorar receitas ↗</ButtonLink>
     </section>
   );
 }

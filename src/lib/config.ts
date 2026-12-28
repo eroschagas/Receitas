@@ -6,6 +6,6 @@ export const isIndexable =
   !!siteUrl &&
   process.env.SITE_INDEXABLE === "true" &&
   (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
-export const siteName = "À Mesa";
+export const siteName = "Eros Receitaria";
 export const absoluteUrl = (path: string) =>
   siteUrl ? new URL(path, siteUrl).toString() : undefined;

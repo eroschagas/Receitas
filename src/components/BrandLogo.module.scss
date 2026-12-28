@@ -1,0 +1,20 @@
+.brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  width: 242px;
+  img {
+    width: 100%;
+    height: auto;
+  }
+  &--compact {
+    width: 220px;
+  }
+
+  @media (max-width: 767px) {
+    width: 206px;
+    &--compact {
+      width: 188px;
+    }
+  }
+}
