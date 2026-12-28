@@ -39,11 +39,27 @@
 * {
   box-sizing: border-box;
 }
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+ol,
+form,
+input {
+  margin: 0;
+}
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 24px);
 }
 body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-height: 100svh;
   margin: 0;
   padding-top: var(--header-height);
   background: var(--paper);
@@ -76,11 +92,16 @@ input {
   background: #e9c5ae;
 }
 .container {
+  width: 100%;
+  flex: 1;
   max-width: 1320px;
   margin: auto;
   padding: 0 40px;
 }
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 1.7px;
@@ -89,7 +110,6 @@ input {
   color: var(--olive);
   span {
     color: var(--accent);
-    margin-right: 6px;
     font-size: 17px;
     vertical-align: middle;
   }
@@ -99,7 +119,6 @@ input {
   width: 1px;
   height: 1px;
   padding: 0;
-  margin: -1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;

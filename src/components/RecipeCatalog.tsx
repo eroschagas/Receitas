@@ -30,10 +30,10 @@ export const RecipeCatalog = ({
   return (
     <section className={styles.catalog} id="receitas">
       <SectionHeading
-        eyebrow="DO NOSSO CADERNO PARA A SUA COZINHA"
-        title={home ? "O que vamos cozinhar hoje?" : "Todas as receitas"}
+        eyebrow="CATÁLOGO"
+        title={home ? "Receitas cadastradas" : "Todas as receitas"}
         level={home ? 2 : 1}
-        aside={`${filtered.length} receitas para experimentar`}
+        aside={`${filtered.length} ${filtered.length === 1 ? "receita" : "receitas"}`}
       />
       <div className={styles.catalog__search}>
         <RecipeSearchForm query={query} category={category} />

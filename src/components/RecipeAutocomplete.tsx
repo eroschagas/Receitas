@@ -140,7 +140,7 @@ export const RecipeAutocomplete = () => {
           }
           autoComplete="off"
           maxLength={150}
-          placeholder="Uma receita, um ingrediente…"
+          placeholder="Nome ou ingrediente"
           value={query}
           onChange={(event) => changeQuery(event.target.value)}
           onFocus={() => setIsOpen(true)}
@@ -166,7 +166,8 @@ export const RecipeAutocomplete = () => {
               )}
               <Button
                 type="submit"
-                size="small"
+                size="compact"
+                shape="circle"
                 variant="ghost"
                 iconOnly
                 aria-label="Buscar receitas"

@@ -1,14 +1,13 @@
 import { ButtonLink } from "@/components/ui/Button";
+import { FeedbackState } from "@/components/ui/FeedbackState";
 export default function NotFound() {
   return (
-    <section>
-      <p className="eyebrow">404 · RECEITA NÃO ENCONTRADA</p>
-      <h1>Esse prato ainda não está no caderno.</h1>
-      <p>
-        Explore as receitas disponíveis e encontre outra coisa gostosa para
-        fazer.
-      </p>
-      <ButtonLink href="/receitas">Explorar receitas ↗</ButtonLink>
-    </section>
+    <FeedbackState
+      eyebrow="404"
+      title="Receita não encontrada."
+      description="O endereço informado não corresponde a uma receita cadastrada."
+    >
+      <ButtonLink href="/receitas">Ver receitas</ButtonLink>
+    </FeedbackState>
   );
 }

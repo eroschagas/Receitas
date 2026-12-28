@@ -1,12 +1,10 @@
 .details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-  margin-bottom: 20px;
-
-  p {
-    margin: 4px 0;
-  }
+  font-size: var(--text-xs);
+  line-height: 1.8;
   a {
     text-decoration: underline;
     text-underline-offset: 3px;

@@ -17,7 +17,7 @@ export const RecipeIntro = ({ recipe }: { recipe: Recipe }) => (
     <div className={styles.intro__grid}>
       <div>
         <p className="eyebrow">
-          {recipe.data.category.toUpperCase()} · FEITO EM CASA
+          {recipe.data.category.toUpperCase()} · FICHA DA RECEITA
         </p>
         <h1>{recipe.data.title}</h1>
         <p className={styles.intro__description}>{recipe.data.description}</p>

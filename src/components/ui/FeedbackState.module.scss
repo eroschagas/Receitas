@@ -1,0 +1,24 @@
+.feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-7) 0;
+  h1 {
+    max-width: 800px;
+    font-family: var(--font-editorial);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  > p:not(:global(.eyebrow)) {
+    max-width: 640px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}

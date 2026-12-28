@@ -1,13 +1,16 @@
 import Link from "next/link";
 import styles from "./SiteFooter.module.scss";
 import { BrandLogo } from "./BrandLogo";
+import { Icon } from "./ui/Icon";
 export const SiteFooter = () => (
   <footer className={styles.footer}>
     <div>
       <BrandLogo />
-      <p>Comida de verdade. Bons momentos.</p>
+      <p>Receitas e técnicas de preparo.</p>
     </div>
-    <p>Um caderno de receitas para o seu dia a dia.</p>
-    <Link href="/receitas">Encontre sua próxima receita ↗</Link>
+    <p>Ingredientes, quantidades e instruções.</p>
+    <Link href="/receitas">
+      Ver todas as receitas <Icon name="arrowUpRight" size={16} />
+    </Link>
   </footer>
 );

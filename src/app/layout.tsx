@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description:
-    "Receitas descomplicadas, ingredientes de verdade e o gostinho de comida feita em casa. Encontre seu próximo prato favorito.",
+    "Consulte receitas com ingredientes, quantidades, tempos e instruções de preparo. Busque por nome ou ingrediente.",
   robots: {
     index: isIndexable,
     follow: isIndexable,

@@ -10,6 +10,8 @@ const repository = new RecipeRepository(
   ),
 );
 export const getRecipes = cache(() => repository.all());
+// O índice registra a ordem de cadastro: novas receitas são adicionadas ao final.
+export const getLatestRecipe = cache(async () => (await getRecipes()).at(-1));
 export const getRecipe = cache(async (slug: string) =>
   (await getRecipes()).find((recipe) => recipe.data.slug === slug),
 );

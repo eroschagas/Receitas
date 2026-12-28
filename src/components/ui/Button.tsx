@@ -4,7 +4,8 @@ import styles from "./Button.module.scss";
 
 interface ButtonAppearance {
   variant?: "primary" | "secondary" | "ghost";
-  size?: "small" | "medium";
+  size?: "compact" | "small" | "medium";
+  shape?: "default" | "circle";
   iconOnly?: boolean;
   children: ReactNode;
 }
@@ -14,6 +15,7 @@ const buttonClasses = (
     variant = "primary",
     size = "medium",
     iconOnly = false,
+    shape = "default",
   }: Omit<ButtonAppearance, "children">,
   className?: string,
 ) =>
@@ -22,6 +24,7 @@ const buttonClasses = (
     styles[`button--${variant}`],
     styles[`button--${size}`],
     iconOnly ? styles["button--icon-only"] : "",
+    shape === "circle" ? styles["button--circle"] : "",
     className,
   ]
     .filter(Boolean)
@@ -31,6 +34,7 @@ export const Button = ({
   variant,
   size,
   iconOnly,
+  shape,
   className,
   type = "button",
   children,
@@ -39,7 +43,7 @@ export const Button = ({
   <button
     {...props}
     type={type}
-    className={buttonClasses({ variant, size, iconOnly }, className)}
+    className={buttonClasses({ variant, size, iconOnly, shape }, className)}
   >
     {children}
   </button>
@@ -49,13 +53,14 @@ export const ButtonLink = ({
   variant,
   size,
   iconOnly,
+  shape,
   className,
   children,
   ...props
 }: ComponentProps<typeof Link> & ButtonAppearance) => (
   <Link
     {...props}
-    className={buttonClasses({ variant, size, iconOnly }, className)}
+    className={buttonClasses({ variant, size, iconOnly, shape }, className)}
   >
     {children}
   </Link>

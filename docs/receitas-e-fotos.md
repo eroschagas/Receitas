@@ -2,6 +2,8 @@
 
 O site consome somente `eroschagas/receitas-data`. O GPT organiza a receita; o JSON guarda o conteúdo e aponta para fotos públicas. Nenhuma receita é carregada de um arquivo local do site.
 
+O destaque da home é a última receita listada em `index.json`. Acrescente cada receita nova ao final desse índice, sem reordenar os registros anteriores. `datePublished` descreve a publicação do conteúdo e não controla a ordem de cadastro no site.
+
 ## Prioridades editoriais
 
 1. **Essencial para o Recipe do Google:** nome do prato e fotografia do prato pronto, pública, rastreável e correspondente ao conteúdo. O site também exige ingredientes, etapas, descrição, tempos e rendimento para oferecer uma receita utilizável.

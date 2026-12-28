@@ -11,24 +11,24 @@
   &__inner {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 32px;
     max-width: 1320px;
     height: 100%;
     margin: auto;
-    padding: 10px 40px;
+    padding: 8px 40px;
   }
   &__search {
     flex: 1;
     min-width: 0;
     max-width: 420px;
-    margin-left: auto;
   }
   &__nav {
     flex-shrink: 0;
     a {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
       min-height: 40px;
       font-size: var(--text-xs);
       font-weight: 600;
@@ -50,20 +50,19 @@
   }
   @media (max-width: 767px) {
     &__inner {
-      padding: 10px 20px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      padding: 8px 20px;
+      flex-wrap: wrap;
       align-content: center;
-      gap: 6px 12px;
+      gap: 8px 12px;
     }
     &__search {
-      grid-row: 2;
-      grid-column: 1 / -1;
+      order: 1;
+      flex: 0 0 100%;
       width: 100%;
       max-width: none;
     }
     &__nav a {
-      gap: 7px;
+      gap: 8px;
       font-size: 11px;
     }
     &__nav span {

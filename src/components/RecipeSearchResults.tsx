@@ -28,7 +28,7 @@ export const RecipeSearchResults = ({
 }: RecipeSearchResultsProps) => (
   <div className={styles.results}>
     <div className={styles.results__heading}>
-      <span>NO SEU CADERNO</span>
+      <span>RECEITAS</span>
       <span>
         {status === "success"
           ? `${total} ${total === 1 ? "receita" : "receitas"}`
@@ -75,7 +75,7 @@ export const RecipeSearchResults = ({
       ))}
     </ul>
     {(status === "loading" || status === "idle") && (
-      <p className={styles.results__message}>Procurando algo gostoso…</p>
+      <p className={styles.results__message}>Buscando receitas…</p>
     )}
     {status === "success" && !suggestions.length && (
       <p className={styles.results__message}>
@@ -97,8 +97,16 @@ export const RecipeSearchResults = ({
       Buscar por “{query}”<Icon name="arrowRight" size={16} />
     </Link>
     <p className={styles.results__hint}>
-      ↑ ↓ para navegar <span>↵ para abrir</span>
-      <span>esc para fechar</span>
+      <span>
+        <Icon name="arrowUp" size={12} />
+        <Icon name="arrowDown" size={12} />
+        <span className="sr-only">Setas para </span>navegar
+      </span>
+      <span>
+        <Icon name="enter" size={12} />
+        <span className="sr-only">Enter para </span>abrir
+      </span>
+      <span>Esc para fechar</span>
     </p>
   </div>
 );

@@ -1,21 +1,24 @@
 .method {
-  scroll-margin-top: 25px;
-  h2 {
-    font-family: var(--font-editorial);
-    font-size: 36px;
-    font-weight: 400;
-    margin: 12px 0 30px;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  scroll-margin-top: var(--space-5);
   ol {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
     list-style: none;
     padding: 0;
-    margin: 0;
   }
   li {
     display: flex;
-    gap: 20px;
-    padding: 0 0 28px;
-    scroll-margin-top: 25px;
+    gap: var(--space-5);
+    scroll-margin-top: var(--space-5);
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
   }
   &__number {
     font-family: var(--font-editorial);
@@ -23,21 +26,20 @@
     color: var(--accent);
   }
   h3 {
-    margin: 3px 0 10px;
     font-size: 17px;
+    line-height: 1.5;
   }
   p {
-    line-height: 1.9;
     color: var(--muted);
     font-size: 15px;
-    margin: 0;
+    line-height: 1.9;
   }
   &__tips {
-    background: #f3e8dc;
-    padding: 25px;
-    border-radius: 6px;
-    p + p {
-      margin-top: 10px;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    background: var(--accent-soft);
+    padding: var(--space-5);
+    border-radius: var(--radius-sm);
   }
 }

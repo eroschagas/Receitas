@@ -12,10 +12,14 @@ O design system é uma biblioteca de componentes reutilizáveis em `src/componen
 - `TextField.tsx`: input com rótulo, ícones, ações e estados de foco e desativado.
 - `Badge.tsx`: etiquetas informativas com variações de cor.
 - `FilterChip.tsx`: filtros de navegação com estado ativo.
-- `Icon.tsx`: ícones vetoriais padronizados.
+- `Icon.tsx`: ícones Phosphor (`@phosphor-icons/react`), com tamanho e peso tipados. O peso padrão é `regular`; os imports individuais SSR mantêm os ícones disponíveis no HTML inicial e limitam o carregamento aos ícones utilizados.
 - `SectionHeading.tsx`: título de seção com texto de apoio e conteúdo lateral opcional.
 
 O endpoint `/api/receitas/sugestoes?q=...` retorna até cinco sugestões por nome ou ingrediente a partir de dois caracteres. Ele não grava dados, não expõe credenciais e não deve ser indexado. Não há leitura local de receitas. A consulta completa continua em `/receitas?q=...`, renderizada no servidor.
+
+O hero destaca a última receita adicionada ao final de `index.json`; a data de publicação da fonte não altera essa ordem. Ao cadastrar, acrescente o novo caminho ao final do índice. O mesmo destaque fornece a imagem social da home. Hero e cards reutilizam `RecipeImageLink`, com zoom por transformação em uma camada estável, imagem fora do fluxo, sem alteração de posição ou dimensões e com respeito a `prefers-reduced-motion`.
+
+Os espaçamentos usam a escala de 4 px para padding e gap, priorizando composição com flex. O grid é mantido no catálogo por ser uma disposição bidimensional. Margens são limitadas ao reset e à centralização do contêiner; a separação entre elementos usa gap.
 
 ## Rodar
 

@@ -12,7 +12,7 @@
   &__heading {
     display: flex;
     justify-content: space-between;
-    padding: 17px 18px 12px;
+    padding: 16px 20px 12px;
     color: var(--muted);
     font-size: 10px;
     letter-spacing: 1.4px;
@@ -24,7 +24,7 @@
   &__list {
     list-style: none;
     margin: 0;
-    padding: 0 6px;
+    padding: 0 8px;
     max-height: min(330px, 45dvh);
     overflow-y: auto;
   }
@@ -34,7 +34,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px;
+      padding: 12px;
     }
     img {
       object-fit: cover;
@@ -49,7 +49,7 @@
   &__copy {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     min-width: 0;
     flex: 1;
     strong {
@@ -65,7 +65,7 @@
   }
   &__message {
     margin: 0;
-    padding: 14px 18px 22px;
+    padding: 16px 20px 24px;
     font-size: var(--text-sm);
     color: var(--muted);
     line-height: 1.65;
@@ -74,8 +74,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 15px 18px;
+    gap: 12px;
+    padding: 16px 20px;
     border-top: 1px solid var(--line);
     font-size: var(--text-xs);
     color: var(--accent);
@@ -92,11 +92,16 @@
     background: var(--paper);
     color: var(--muted);
     font-size: 10px;
-    padding: 11px 18px;
+    padding: 12px 20px;
     margin: 0;
+    > span {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
   }
   @media (max-width: 767px) {
-    top: calc(100% + 9px);
+    top: calc(100% + 8px);
     &__hint {
       display: none;
     }

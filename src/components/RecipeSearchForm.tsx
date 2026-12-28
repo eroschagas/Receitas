@@ -12,16 +12,16 @@ export const RecipeSearchForm = ({
   <form action="/receitas" role="search" aria-label="Buscar no catálogo">
     <TextField
       id="recipeSearch"
-      label="Busque sua próxima receita"
+      label="Buscar receitas"
       type="search"
       name="q"
-      placeholder="Uma receita, um ingrediente, uma vontade…"
+      placeholder="Nome ou ingrediente"
       defaultValue={query}
       maxLength={150}
       leading={<Icon name="search" />}
       trailing={
         <Button type="submit" size="small">
-          Buscar <Icon name="arrowRight" size={16} />
+          Buscar <Icon name="arrowRight" size={18} weight="bold" />
         </Button>
       }
     />
