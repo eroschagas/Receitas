@@ -1,23 +1,20 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ButtonHTMLAttributes } from "react";
 import styles from "./FilterChip.module.scss";
 
 export const FilterChip = ({
-  href,
   active = false,
   children,
-}: {
-  href: string;
-  active?: boolean;
-  children: ReactNode;
-}) => (
-  <Link
-    href={href}
-    aria-current={active ? "page" : undefined}
-    className={[styles.chip, active ? styles["chip--active"] : ""]
+  className,
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean }) => (
+  <button
+    {...props}
+    type="button"
+    aria-pressed={active}
+    className={[styles.chip, active ? styles["chip--active"] : "", className]
       .filter(Boolean)
       .join(" ")}
   >
     {children}
-  </Link>
+  </button>
 );

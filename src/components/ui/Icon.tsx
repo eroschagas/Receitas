@@ -9,6 +9,12 @@ import { KeyReturnIcon } from "@phosphor-icons/react/dist/ssr/KeyReturn";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
 import { SquaresFourIcon } from "@phosphor-icons/react/dist/ssr/SquaresFour";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
+import { ForkKnifeIcon } from "@phosphor-icons/react/dist/ssr/ForkKnife";
+import { WineIcon } from "@phosphor-icons/react/dist/ssr/Wine";
+import { CakeIcon } from "@phosphor-icons/react/dist/ssr/Cake";
+import { HamburgerIcon } from "@phosphor-icons/react/dist/ssr/Hamburger";
+import { CookingPotIcon } from "@phosphor-icons/react/dist/ssr/CookingPot";
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import type { IconWeight } from "@phosphor-icons/react";
 import styles from "./Icon.module.scss";
 
@@ -24,6 +30,12 @@ const icons = {
   grid: SquaresFourIcon,
   difficulty: ChartBarIcon,
   enter: KeyReturnIcon,
+  meal: ForkKnifeIcon,
+  drinks: WineIcon,
+  cake: CakeIcon,
+  sandwich: HamburgerIcon,
+  preparation: CookingPotIcon,
+  caretDown: CaretDownIcon,
 } as const;
 
 export type IconName = keyof typeof icons;

@@ -43,17 +43,6 @@ export default async function Home() {
               },
             }}
           />
-          <JsonLd
-            data={{
-              "@context": "https://schema.org",
-              "@type": "ItemList",
-              itemListElement: recipes.map((recipe, index) => ({
-                "@type": "ListItem",
-                position: index + 1,
-                url: absoluteUrl(recipe.href),
-              })),
-            }}
-          />
         </>
       )}
     </div>

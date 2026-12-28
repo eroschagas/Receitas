@@ -52,6 +52,7 @@ input {
   margin: 0;
 }
 html {
+  overflow-y: scroll;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 24px);
 }

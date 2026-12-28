@@ -1,11 +1,8 @@
 import type { RecipeData } from "@/domain/recipe";
 import styles from "./RecipeMethod.module.scss";
 import { SectionHeading } from "./ui/SectionHeading";
-export const RecipeMethod = ({
-  steps,
-  tips,
-}: Pick<RecipeData, "steps" | "tips">) => (
-  <section className={styles.method} id="modo-de-preparo">
+export const RecipeMethod = ({ steps }: Pick<RecipeData, "steps">) => (
+  <section className={styles.method} id="modo-de-preparo" tabIndex={-1}>
     <SectionHeading eyebrow="INSTRUÇÕES" title="Modo de preparo" />
     <ol>
       {steps.map((step, index) => (
@@ -20,13 +17,5 @@ export const RecipeMethod = ({
         </li>
       ))}
     </ol>
-    {tips.length > 0 && (
-      <aside className={styles.method__tips}>
-        <h3>Dicas de preparo</h3>
-        {tips.map((tip) => (
-          <p key={tip}>{tip}</p>
-        ))}
-      </aside>
-    )}
   </section>
 );

@@ -1,21 +1,34 @@
 import { getRecipes } from "@/lib/recipes";
 import { pageMetadata } from "@/lib/seo";
-import { RecipeCatalog, categories } from "@/components/RecipeCatalog";
-import { JsonLd } from "@/components/JsonLd";
-import { absoluteUrl, siteUrl } from "@/lib/config";
-type Props = { searchParams: Promise<{ q?: string; categoria?: string }> };
+import { RecipeCatalog } from "@/components/RecipeCatalog";
+import { recipeCategories } from "@/domain/recipe-categories";
+import { RecipeCatalogSelection } from "@/domain/RecipeCatalogSelection";
+type Props = {
+  searchParams: Promise<{ q?: string; categoria?: string; pagina?: string }>;
+};
+const categories: readonly string[] = recipeCategories;
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ searchParams }: Props) {
-  const { q, categoria } = await searchParams;
+  const { q, categoria, pagina } = await searchParams;
   const recipes = await getRecipes();
+  const page = new RecipeCatalogSelection(
+    recipes
+      .filter((recipe) => recipe.matches(q || ""))
+      .map((recipe) => ({ category: recipe.data.category })),
+    categoria || "",
+    9,
+    Number.parseInt(pagina || "1", 10) || 1,
+  ).page;
+  const params = new URLSearchParams();
+  if (categoria && categories.includes(categoria))
+    params.set("categoria", categoria);
+  if (page > 1) params.set("pagina", String(page));
   const metadata = pageMetadata(
-    categoria && categories.includes(categoria)
+    (categoria && categories.includes(categoria)
       ? `Receitas de ${categoria.toLowerCase()}`
-      : "Todas as receitas",
+      : "Todas as receitas") + (page > 1 ? ` — Página ${page}` : ""),
     "Explore receitas com ingredientes, tempo de preparo e instruções passo a passo para cozinhar em casa.",
-    categoria && categories.includes(categoria)
-      ? `/receitas?${new URLSearchParams({ categoria })}`
-      : "/receitas",
+    `/receitas${params.size ? `?${params}` : ""}`,
     recipes[0]?.photos.select("wide"),
     recipes[0]?.data.imageAlt,
   );
@@ -24,28 +37,14 @@ export async function generateMetadata({ searchParams }: Props) {
   return metadata;
 }
 export default async function RecipesPage({ searchParams }: Props) {
-  const { q = "", categoria = "" } = await searchParams;
+  const { q = "", categoria = "", pagina = "1" } = await searchParams;
   const recipes = await getRecipes();
-  const filtered = recipes.filter(
-    (recipe) =>
-      (!categoria || recipe.data.category === categoria) && recipe.matches(q),
-  );
   return (
-    <>
-      <RecipeCatalog recipes={recipes} query={q} category={categoria} />
-      {siteUrl && (
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            itemListElement: filtered.map((recipe, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              url: absoluteUrl(recipe.href),
-            })),
-          }}
-        />
-      )}
-    </>
+    <RecipeCatalog
+      recipes={recipes}
+      query={q}
+      category={categoria}
+      page={Number.parseInt(pagina, 10) || 1}
+    />
   );
 }

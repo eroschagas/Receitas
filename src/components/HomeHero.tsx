@@ -2,7 +2,6 @@ import type { Recipe } from "@/domain/recipe";
 import styles from "./HomeHero.module.scss";
 import { RecipeImageLink } from "./RecipeImageLink";
 import { Badge } from "./ui/Badge";
-import { ButtonLink } from "./ui/Button";
 import { Icon } from "./ui/Icon";
 export const HomeHero = ({ recipe }: { recipe: Recipe }) => (
   <section className={styles.hero}>
@@ -17,14 +16,6 @@ export const HomeHero = ({ recipe }: { recipe: Recipe }) => (
         Ingredientes, quantidades, tempos e instruções de preparo em um só
         lugar.
       </p>
-      <div className={styles.hero__actions}>
-        <ButtonLink href="/receitas">
-          Ver receitas <Icon name="arrowRight" size={18} />
-        </ButtonLink>
-      </div>
-      <div className={styles.hero__note}>
-        <Icon name="search" size={16} /> Busca por nome ou ingrediente.
-      </div>
     </div>
     <RecipeImageLink
       href={recipe.href}

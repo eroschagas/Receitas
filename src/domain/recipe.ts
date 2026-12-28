@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { recipeCategories } from "./recipe-categories";
 import {
   httpsUrlSchema,
   recipeImagesSchema,
@@ -19,12 +20,7 @@ export const recipeSchema = z
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     title: z.string().min(5),
     description: z.string().min(30),
-    category: z.enum([
-      "Almoço e jantar",
-      "Café da manhã",
-      "Sobremesas",
-      "Lanches",
-    ]),
+    category: z.enum(recipeCategories),
     image: httpsUrlSchema.optional(),
     images: recipeImagesSchema
       .describe(

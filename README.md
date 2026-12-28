@@ -11,7 +11,7 @@ O design system é uma biblioteca de componentes reutilizáveis em `src/componen
 - `Button.tsx`: botão e `ButtonLink`, com variantes primária, secundária e discreta, tamanhos e estado desativado.
 - `TextField.tsx`: input com rótulo, ícones, ações e estados de foco e desativado.
 - `Badge.tsx`: etiquetas informativas com variações de cor.
-- `FilterChip.tsx`: filtros de navegação com estado ativo.
+- `FilterChip.tsx`: botões de filtro com estado ativo acessível.
 - `Icon.tsx`: ícones Phosphor (`@phosphor-icons/react`), com tamanho e peso tipados. O peso padrão é `regular`; os imports individuais SSR mantêm os ícones disponíveis no HTML inicial e limitam o carregamento aos ícones utilizados.
 - `SectionHeading.tsx`: título de seção com texto de apoio e conteúdo lateral opcional.
 
@@ -58,7 +58,7 @@ O fluxo atualizado para enviar receita com foto, converter os três recortes e p
 
 Use um JSON existente como contrato e adapte este pedido:
 
-> Escreva uma receita de [prato] em português do Brasil conforme recipe.schema.json do repositório eroschagas/receitas-data. Retorne JSON válido, sem markdown. Use slug único em kebab-case, description com ao menos 30 caracteres, category como Almoço e jantar, Café da manhã, Sobremesas ou Lanches; difficulty como Fácil, Média ou Avançada; prepMinutes, cookMinutes e servings inteiros; ingredients como array de strings; steps como array de objetos com title e text; tips e tags como arrays de strings. Use somente uma imagem HTTPS real do prato que eu fornecer e descreva-a em imageAlt. Não invente autor, datas, avaliações, testes culinários nem valores nutricionais. Inclua tempos de descanso e explique no texto quaisquer períodos adicionais. Solicite a imagem caso eu não a tenha fornecido. Prepare o arquivo em recipes/<categoria>/<slug>.json e a referência em index.json. Só crie commit se eu autorizar explicitamente.
+> Escreva uma receita de [prato] em português do Brasil conforme recipe.schema.json do repositório eroschagas/receitas-data. Retorne JSON válido, sem markdown. Use slug único em kebab-case, description com ao menos 30 caracteres, category como Almoço e jantar, Doces, Lanches, Bebidas ou Preparo; difficulty como Fácil, Média ou Avançada; prepMinutes, cookMinutes e servings inteiros; ingredients como array de strings; steps como array de objetos com title e text; tips e tags como arrays de strings. Use somente uma imagem HTTPS real do prato que eu fornecer e descreva-a em imageAlt. Não invente autor, datas, avaliações, testes culinários nem valores nutricionais. Inclua tempos de descanso e explique no texto quaisquer períodos adicionais. Solicite a imagem caso eu não a tenha fornecido. Prepare o arquivo em recipes/<categoria>/<slug>.json e a referência em index.json. Só crie commit se eu autorizar explicitamente.
 
 O schema efetivo está em `src/domain/recipe.ts`. As receitas de demonstração não foram testadas em cozinha. As imagens remotas do Unsplash são ilustrativas e devem ser revisadas/substituídas por fotos correspondentes ao prato antes da indexação pública; o schema não consegue verificar visualmente essa correspondência. A fonte das imagens é externa, então sua disponibilidade não é controlada pelo projeto. Os testes unitários usam somente dados sintéticos em `tests/fixtures`, que não são importados pela aplicação.
 

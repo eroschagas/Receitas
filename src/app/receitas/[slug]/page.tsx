@@ -4,6 +4,7 @@ import { pageMetadata, recipeJsonLd } from "@/lib/seo";
 import { RecipeIntro } from "@/components/RecipeIntro";
 import { RecipeIngredients } from "@/components/RecipeIngredients";
 import { RecipeMethod } from "@/components/RecipeMethod";
+import { RecipeTips } from "@/components/RecipeTips";
 import { JsonLd } from "@/components/JsonLd";
 import { siteUrl, absoluteUrl } from "@/lib/config";
 import styles from "./page.module.scss";
@@ -26,9 +27,12 @@ export default async function RecipePage({ params }: Props) {
   return (
     <>
       <RecipeIntro recipe={recipe} />
-      <div className={styles.recipe__content}>
-        <RecipeIngredients ingredients={recipe.data.ingredients} />
-        <RecipeMethod steps={recipe.data.steps} tips={recipe.data.tips} />
+      <div className={styles.recipe__preparation}>
+        <RecipeTips key={recipe.data.slug} tips={recipe.data.tips} />
+        <div className={styles.recipe__content}>
+          <RecipeIngredients ingredients={recipe.data.ingredients} />
+          <RecipeMethod steps={recipe.data.steps} />
+        </div>
       </div>
       <JsonLd data={recipeJsonLd(recipe)} />
       {siteUrl && (

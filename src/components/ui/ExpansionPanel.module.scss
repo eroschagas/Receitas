@@ -1,0 +1,77 @@
+.panel {
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+
+  &__heading {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  &__trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    padding: 16px 24px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--focus-ring);
+    }
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    transition: transform 240ms ease;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 240ms ease,
+      opacity 240ms ease,
+      visibility 0s 240ms;
+  }
+
+  &__clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &__content {
+    padding: 0 24px 24px;
+  }
+
+  &--expanded &__body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 240ms ease,
+      opacity 240ms ease,
+      visibility 0s;
+  }
+
+  &--expanded &__icon {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__body,
+    &--expanded &__body,
+    &__icon {
+      transition: none;
+    }
+  }
+}

@@ -3,10 +3,9 @@
   flex-direction: column;
   gap: var(--space-5);
   padding-top: var(--space-6);
-  &__categories {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+  &--home {
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-7);
   }
   &__grid {
     display: grid;

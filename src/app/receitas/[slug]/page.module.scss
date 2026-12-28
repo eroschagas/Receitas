@@ -1,9 +1,15 @@
+.recipe__preparation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
 .recipe__content {
   display: flex;
   align-items: flex-start;
   gap: var(--space-8);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--line);
   > :first-child {
     flex: 0.8;
     min-width: 0;

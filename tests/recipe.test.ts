@@ -16,6 +16,19 @@ test("recusa receitas incompletas", () => {
   assert.throws(() => new Recipe({ slug: "teste" }));
 });
 
+test("aceita Doces, Bebidas e Preparo e recusa categorias fora do contrato", () => {
+  ["Doces", "Bebidas", "Preparo"].forEach((category) => {
+    assert.equal(
+      new Recipe({ ...recipeFixture, category }).data.category,
+      category,
+    );
+  });
+  assert.throws(() => new Recipe({ ...recipeFixture, category: "Sobremesas" }));
+  assert.throws(
+    () => new Recipe({ ...recipeFixture, category: "Café da manhã" }),
+  );
+});
+
 test("o repositório recusa slugs duplicados", async () => {
   const repository = new RecipeRepository({
     load: async () => [recipeFixture, recipeFixture],

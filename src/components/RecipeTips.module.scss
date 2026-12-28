@@ -1,0 +1,11 @@
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+}
