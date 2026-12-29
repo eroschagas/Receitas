@@ -55,6 +55,7 @@ export const RecipeSearchResults = ({
             .filter(Boolean)
             .join(" ")}
           onMouseEnter={() => onActiveChange(index)}
+          onMouseLeave={() => onActiveChange(-1)}
         >
           <Link
             href={recipe.href}
@@ -104,7 +105,7 @@ export const RecipeSearchResults = ({
       </span>
       <span>
         <Icon name="enter" size={12} />
-        <span className="sr-only">Enter para </span>abrir
+        <span className="sr-only">Enter para </span>buscar
       </span>
       <span>Esc para fechar</span>
     </p>

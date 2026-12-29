@@ -5,7 +5,6 @@ import type { RecipeCategory } from "@/domain/recipe-categories";
 import { RecipeCatalogSelection } from "@/domain/RecipeCatalogSelection";
 import { RecipePagination } from "./RecipePagination";
 import { RecipeCategoryFilter } from "./RecipeCategoryFilter";
-import { RecipeSearchForm } from "./RecipeSearchForm";
 import { SectionHeading } from "./ui/SectionHeading";
 import { Button, ButtonLink } from "./ui/Button";
 import { Icon } from "./ui/Icon";
@@ -39,7 +38,7 @@ export const RecipeCatalogContent = ({
   const selection = new RecipeCatalogSelection(
     items,
     category,
-    home ? 3 : 9,
+    home ? 4 : 9,
     page,
   );
   const moreHref = `/receitas${category ? `?${new URLSearchParams({ categoria: category })}` : ""}`;
@@ -66,18 +65,24 @@ export const RecipeCatalogContent = ({
               <Icon name="arrowRight" size={18} weight="bold" />
             </ButtonLink>
           ) : (
-            <span role="status">
-              {selection.filtered.length}{" "}
-              {selection.filtered.length === 1 ? "receita" : "receitas"}
-            </span>
+            <div className={styles.catalog__summary}>
+              <span role="status">
+                {selection.filtered.length}{" "}
+                {selection.filtered.length === 1 ? "receita" : "receitas"}
+              </span>
+              {query && (
+                <ButtonLink
+                  href={`/receitas${category ? `?${new URLSearchParams({ categoria: category })}` : ""}`}
+                  size="small"
+                  variant="secondary"
+                >
+                  <Icon name="close" size={16} /> Limpar busca
+                </ButtonLink>
+              )}
+            </div>
           )
         }
       />
-      {!home && (
-        <div className={styles.catalog__search}>
-          <RecipeSearchForm query={query} category={category} />
-        </div>
-      )}
       <RecipeCategoryFilter category={category} onChange={changeCategory} />
       <div id="recipeCatalogResults">
         {selection.visible.length > 0 ? (
@@ -104,6 +109,8 @@ export const RecipeCatalogContent = ({
           totalPages={selection.totalPages}
           category={category}
           query={query}
+          totalItems={selection.filtered.length}
+          pageSize={selection.pageSize}
         />
       )}
       {structuredData && (

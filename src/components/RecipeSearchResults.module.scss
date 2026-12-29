@@ -1,7 +1,7 @@
 .results {
   position: absolute;
   z-index: 1;
-  top: calc(100% + 12px);
+  top: calc(100% + 4px);
   left: 0;
   width: 100%;
   overflow: hidden;
@@ -24,7 +24,7 @@
   &__list {
     list-style: none;
     margin: 0;
-    padding: 0 8px;
+    padding: 0 8px 8px;
     max-height: min(330px, 45dvh);
     overflow-y: auto;
   }
@@ -101,7 +101,6 @@
     }
   }
   @media (max-width: 767px) {
-    top: calc(100% + 8px);
     &__hint {
       display: none;
     }

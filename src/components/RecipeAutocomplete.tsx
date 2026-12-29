@@ -82,16 +82,6 @@ export const RecipeAutocomplete = () => {
             : previous - 1,
       );
     }
-    if (
-      event.key === "Enter" &&
-      showDropdown &&
-      activeIndex >= 0 &&
-      suggestions[activeIndex]
-    ) {
-      event.preventDefault();
-      setIsOpen(false);
-      router.push(suggestions[activeIndex].href);
-    }
   };
 
   const changeQuery = (value: string) => {
@@ -102,6 +92,12 @@ export const RecipeAutocomplete = () => {
     setTotal(0);
     setActiveIndex(-1);
     setStatus(value.trim().length >= 2 ? "loading" : "idle");
+  };
+
+  const finishSearchInteraction = () => {
+    setIsOpen(false);
+    setActiveIndex(-1);
+    inputRef.current?.blur();
   };
 
   return (
@@ -118,7 +114,13 @@ export const RecipeAutocomplete = () => {
         action="/receitas"
         role="search"
         aria-label="Buscar receitas no caderno"
-        onSubmit={() => setIsOpen(false)}
+        onSubmit={(event) => {
+          event.preventDefault();
+          finishSearchInteraction();
+          router.push(
+            `/receitas${term ? `?${new URLSearchParams({ q: term })}` : ""}`,
+          );
+        }}
       >
         <TextField
           density="compact"
@@ -128,6 +130,7 @@ export const RecipeAutocomplete = () => {
           inputRef={inputRef}
           name="q"
           type="search"
+          enterKeyHint="search"
           role="combobox"
           aria-autocomplete="list"
           aria-haspopup="listbox"
@@ -194,10 +197,7 @@ export const RecipeAutocomplete = () => {
           status={status}
           activeIndex={activeIndex}
           onActiveChange={setActiveIndex}
-          onSelect={() => {
-            setIsOpen(false);
-            setActiveIndex(-1);
-          }}
+          onSelect={finishSearchInteraction}
         />
       )}
     </div>

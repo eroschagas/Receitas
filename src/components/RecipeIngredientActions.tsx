@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Ingredient, type IngredientData } from "@/domain/ingredient";
 import { ClipboardService } from "@/services/ClipboardService";
 import { Button } from "./ui/Button";
@@ -18,18 +18,25 @@ export const RecipeIngredientActions = ({
   hasChecked: boolean;
   onClearChecked: () => void;
 }) => {
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
-    "idle",
-  );
+  const [copyFeedback, setCopyFeedback] = useState<{
+    status: "idle" | "copied" | "error";
+  }>({ status: "idle" });
+  const copyStatus = copyFeedback.status;
+
+  useEffect(() => {
+    if (copyFeedback.status !== "copied") return;
+    const timeout = setTimeout(() => setCopyFeedback({ status: "idle" }), 3000);
+    return () => clearTimeout(timeout);
+  }, [copyFeedback]);
   const copyIngredients = async () => {
     try {
       const text = ingredients
         .map((ingredient) => new Ingredient(ingredient).format(factor))
         .join("\n");
       await new ClipboardService().writeText(text);
-      setCopyStatus("copied");
+      setCopyFeedback({ status: "copied" });
     } catch {
-      setCopyStatus("error");
+      setCopyFeedback({ status: "error" });
     }
   };
   const message =

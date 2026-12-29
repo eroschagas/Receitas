@@ -7,13 +7,13 @@ const items = Array.from({ length: 23 }, (_, index) => ({
   category: index < 12 ? "Preparo" : "Doces",
 }));
 
-test("a vitrine limita as últimas receitas a três por seleção", () => {
+test("a vitrine limita as últimas receitas a quatro por seleção", () => {
   assert.deepEqual(
-    new RecipeCatalogSelection(items, "", 3).visible.map((item) => item.slug),
-    ["recipe-23", "recipe-22", "recipe-21"],
+    new RecipeCatalogSelection(items, "", 4).visible.map((item) => item.slug),
+    ["recipe-23", "recipe-22", "recipe-21", "recipe-20"],
   );
-  const sweets = new RecipeCatalogSelection(items, "Doces", 3);
-  assert.equal(sweets.visible.length, 3);
+  const sweets = new RecipeCatalogSelection(items, "Doces", 4);
+  assert.equal(sweets.visible.length, 4);
   assert.equal(sweets.visible[0].slug, "recipe-11");
 });
 

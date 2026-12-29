@@ -71,11 +71,18 @@ export const IngredientScaler = ({
             label={`Quantidade${unit ? ` (${unit})` : ""}`}
             type="number"
             inputMode="decimal"
+            enterKeyHint="done"
             step="any"
             min="0"
             value={amount}
             aria-invalid={!!error}
             aria-describedby={error ? `${id}-error` : undefined}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                event.currentTarget.blur();
+              }
+            }}
             onChange={(event) => {
               const value = event.target.value;
               const nextQuantity = event.target.valueAsNumber;

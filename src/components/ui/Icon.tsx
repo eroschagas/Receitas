@@ -1,5 +1,6 @@
 import { ArrowDownIcon } from "@phosphor-icons/react/dist/ssr/ArrowDown";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
 import { ArrowUpIcon } from "@phosphor-icons/react/dist/ssr/ArrowUp";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { BookOpenIcon } from "@phosphor-icons/react/dist/ssr/BookOpen";
@@ -25,6 +26,7 @@ const icons = {
   search: MagnifyingGlassIcon,
   arrowUpRight: ArrowUpRightIcon,
   arrowRight: ArrowRightIcon,
+  arrowLeft: ArrowLeftIcon,
   arrowDown: ArrowDownIcon,
   arrowUp: ArrowUpIcon,
   close: XIcon,
