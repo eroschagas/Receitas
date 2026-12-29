@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { AdSense } from "@/components/AdSense";
+import { adSense } from "@/lib/adsense";
 import { siteName, siteUrl, isIndexable } from "@/lib/config";
 import "@/assets/main.scss";
 export const metadata: Metadata = {
@@ -16,6 +18,9 @@ export const metadata: Metadata = {
     follow: isIndexable,
     "max-image-preview": "large",
   },
+  ...(adSense.verificationClientId
+    ? { other: { "google-adsense-account": adSense.verificationClientId } }
+    : {}),
 };
 export default function RootLayout({
   children,
@@ -31,6 +36,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <AdSense />
       </body>
     </html>
   );

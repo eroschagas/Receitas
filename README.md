@@ -34,6 +34,10 @@ Abra http://localhost:3000. Para produção: `npm run build` e `npm start`. Vali
 
 Para testar no celular pela mesma rede, use o IP privado da máquina na porta do servidor. O `next.config.ts` detecta os IPv4 privados das interfaces locais e os adiciona a `allowedDevOrigins` para permitir o JavaScript de desenvolvimento e o WebSocket do Next. Não há liberação global de origens. Se trocar de rede enquanto o servidor estiver rodando, reinicie `npm run dev` para atualizar essa lista.
 
+## Google AdSense
+
+A integração está preparada e desativada por padrão. Consulte [configuração do AdSense](docs/adsense.md) para cadastrar a conta, verificar o site publicado e ativar os anúncios posteriormente.
+
 ## Receitas no GitHub
 
 O site lê receitas exclusivamente do repositório público [eroschagas/receitas-data](https://github.com/eroschagas/receitas-data), com um JSON por receita em subpastas de categoria. O campo `slug` define a URL. O servidor valida os campos com Zod e rejeita slugs duplicados. Não há leitura de receitas locais nem fallback para exemplos.
