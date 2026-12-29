@@ -17,7 +17,7 @@ O design system é uma biblioteca de componentes reutilizáveis em `src/componen
 
 O endpoint `/api/receitas/sugestoes?q=...` retorna até cinco sugestões por nome ou ingrediente a partir de dois caracteres. Ele não grava dados, não expõe credenciais e não deve ser indexado. Não há leitura local de receitas. A consulta completa continua em `/receitas?q=...`, renderizada no servidor.
 
-O hero destaca a última receita adicionada ao final de `index.json`; a data de publicação da fonte não altera essa ordem. Ao cadastrar, acrescente o novo caminho ao final do índice. O mesmo destaque fornece a imagem social da home. Hero e cards reutilizam `RecipeImageLink`, com zoom por transformação em uma camada estável, imagem fora do fluxo, sem alteração de posição ou dimensões e com respeito a `prefers-reduced-motion`.
+O hero destaca a segunda receita mais recente cadastrada em `Almoço e jantar`, contando do final para o início dos caminhos de `index.json`, sem considerar a data de publicação. Se houver somente uma receita nessa categoria, ela é usada; sem nenhuma, o hero não é exibido. Ao cadastrar, acrescente o novo caminho ao final do índice. O mesmo destaque fornece a imagem social da home. Hero e cards reutilizam `RecipeImageLink`, com zoom por transformação em uma camada estável, imagem fora do fluxo, sem alteração de posição ou dimensões e com respeito a `prefers-reduced-motion`.
 
 Os espaçamentos usam a escala de 4 px para padding e gap, priorizando composição com flex. O grid é mantido no catálogo por ser uma disposição bidimensional. Margens são limitadas ao reset e à centralização do contêiner; a separação entre elementos usa gap.
 
@@ -31,6 +31,8 @@ npm run dev
 ```
 
 Abra http://localhost:3000. Para produção: `npm run build` e `npm start`. Validação: `npm test` e `npm run typecheck`.
+
+Para testar no celular pela mesma rede, use o IP privado da máquina na porta do servidor. O `next.config.ts` detecta os IPv4 privados das interfaces locais e os adiciona a `allowedDevOrigins` para permitir o JavaScript de desenvolvimento e o WebSocket do Next. Não há liberação global de origens. Se trocar de rede enquanto o servidor estiver rodando, reinicie `npm run dev` para atualizar essa lista.
 
 ## Receitas no GitHub
 

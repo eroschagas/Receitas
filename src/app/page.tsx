@@ -1,4 +1,4 @@
-import { getRecipes, getLatestRecipe } from "@/lib/recipes";
+import { getRecipes, getFeaturedRecipe } from "@/lib/recipes";
 import { pageMetadata } from "@/lib/seo";
 import { HomeHero } from "@/components/HomeHero";
 import { RecipeCatalog } from "@/components/RecipeCatalog";
@@ -8,21 +8,21 @@ import { absoluteUrl, siteUrl, siteName } from "@/lib/config";
 import styles from "./page.module.scss";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
-  const latestRecipe = await getLatestRecipe();
+  const featuredRecipe = await getFeaturedRecipe();
   return pageMetadata(
     "Receitas para o dia a dia",
     "Consulte receitas com ingredientes, quantidades, tempos e instruções de preparo. Busque por nome ou ingrediente.",
     "/",
-    latestRecipe?.photos.select("wide"),
-    latestRecipe?.data.imageAlt,
+    featuredRecipe?.photos.select("wide"),
+    featuredRecipe?.data.imageAlt,
   );
 }
 export default async function Home() {
   const recipes = await getRecipes();
-  const latestRecipe = await getLatestRecipe();
+  const featuredRecipe = await getFeaturedRecipe();
   return (
     <div className={styles.home}>
-      {latestRecipe && <HomeHero recipe={latestRecipe} />}
+      {featuredRecipe && <HomeHero recipe={featuredRecipe} />}
       <RecipeCatalog recipes={recipes} home />
       <KitchenNote />
       {siteUrl && (

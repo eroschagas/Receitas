@@ -1,5 +1,18 @@
 import type { NextConfig } from "next";
+import { networkInterfaces } from "node:os";
+
+const localDevOrigins = Object.values(networkInterfaces())
+  .flatMap((interfaces) => interfaces ?? [])
+  .filter(
+    (network) =>
+      !network.internal &&
+      network.family === "IPv4" &&
+      /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(network.address),
+  )
+  .map((network) => network.address);
+
 const config: NextConfig = {
+  allowedDevOrigins: localDevOrigins,
   poweredByHeader: false,
   async headers() {
     const indexable =

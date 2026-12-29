@@ -35,7 +35,11 @@ export const pageMetadata = (
     ...(image ? { images: [{ ...image, alt: imageAlt }] } : {}),
   },
 });
-export const recipeJsonLd = (recipe: Recipe, resolveUrl = absoluteUrl) => {
+export const recipeJsonLd = (
+  recipe: Recipe,
+  resolveUrl = absoluteUrl,
+  factor = 1,
+) => {
   const data = recipe.data;
   const url = resolveUrl(recipe.href);
   return {
@@ -88,10 +92,10 @@ export const recipeJsonLd = (recipe: Recipe, resolveUrl = absoluteUrl) => {
         }
       : {}),
     recipeIngredient: data.ingredients.map((ingredient) =>
-      new Ingredient(ingredient).format(),
+      new Ingredient(ingredient).format(factor),
     ),
     recipeInstructions: new RecipeInstructions(recipe.ingredients)
-      .renderSteps(data.steps)
+      .renderSteps(data.steps, factor)
       .map((step, index) => ({
         "@type": "HowToStep",
         name: step.title,

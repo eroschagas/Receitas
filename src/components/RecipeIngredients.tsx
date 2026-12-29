@@ -1,48 +1,62 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
 import { Ingredient, type IngredientData } from "@/domain/ingredient";
 import { IngredientScaler } from "./IngredientScaler";
+import { RecipeIngredientActions } from "./RecipeIngredientActions";
+import type { RecipeProgressData } from "@/domain/RecipeProgress";
 import styles from "./RecipeIngredients.module.scss";
 export const RecipeIngredients = ({
   ingredients,
   linkedRecipes = {},
   factor,
-  onFactorChange,
+  progress,
+  onCheckedChange,
+  onClearChecked,
+  onReferenceChange,
+  onQuantityChange,
 }: {
   ingredients: IngredientData[];
   linkedRecipes?: Record<string, string>;
   factor: number;
-  onFactorChange: (factor: number) => void;
+  progress: RecipeProgressData;
+  onCheckedChange: (id: number, checked: boolean) => void;
+  onClearChecked: () => void;
+  onReferenceChange: (id: number | null) => void;
+  onQuantityChange: (quantity: number) => void;
 }) => {
-  const [checked, setChecked] = useState<number[]>([]);
   return (
     <section className={styles.ingredients}>
-      <h2>Ingredientes</h2>
+      <div className={styles.ingredients__header}>
+        <h2>Ingredientes</h2>
+        <RecipeIngredientActions
+          ingredients={ingredients}
+          factor={factor}
+          hasChecked={!!progress.checkedIds.length}
+          onClearChecked={onClearChecked}
+        />
+      </div>
       <IngredientScaler
         ingredients={ingredients}
-        factor={factor}
-        onChange={onFactorChange}
+        selected={progress.referenceIngredientId}
+        quantity={progress.quantity}
+        onReferenceChange={onReferenceChange}
+        onQuantityChange={onQuantityChange}
       />
       <ul>
         {ingredients.map((ingredient) => (
           <li key={ingredient.id}>
             <label
               className={
-                checked.includes(ingredient.id)
+                progress.checkedIds.includes(ingredient.id)
                   ? styles["ingredients__item--checked"]
                   : ""
               }
             >
               <input
                 type="checkbox"
-                checked={checked.includes(ingredient.id)}
-                onChange={() =>
-                  setChecked((previous) =>
-                    previous.includes(ingredient.id)
-                      ? previous.filter((item) => item !== ingredient.id)
-                      : [...previous, ingredient.id],
-                  )
+                checked={progress.checkedIds.includes(ingredient.id)}
+                onChange={(event) =>
+                  onCheckedChange(ingredient.id, event.target.checked)
                 }
               />
               <span>{new Ingredient(ingredient).format(factor)}</span>

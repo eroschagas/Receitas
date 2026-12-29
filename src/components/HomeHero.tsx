@@ -28,7 +28,7 @@ export const HomeHero = ({ recipe }: { recipe: Recipe }) => (
     >
       <Badge className={styles.hero__label}>{recipe.data.category}</Badge>
       <div className={styles.hero__caption}>
-        <span className={styles.hero__eyebrow}>ÚLTIMA RECEITA ADICIONADA</span>
+        <span className={styles.hero__eyebrow}>RECEITA EM DESTAQUE</span>
         <h2>{recipe.data.title}</h2>
         <div className={styles.hero__meta}>
           <span>

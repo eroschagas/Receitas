@@ -8,13 +8,18 @@ export const ExpansionPanel = ({
   title,
   children,
   defaultExpanded = true,
+  expanded: controlledExpanded,
+  onExpandedChange,
 }: {
   title: string;
   children: ReactNode;
   defaultExpanded?: boolean;
+  expanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
 }) => {
   const id = useId();
-  const [expanded, setExpanded] = useState(defaultExpanded);
+  const [internalExpanded, setInternalExpanded] = useState(defaultExpanded);
+  const expanded = controlledExpanded ?? internalExpanded;
 
   return (
     <section
@@ -29,7 +34,11 @@ export const ExpansionPanel = ({
           type="button"
           aria-expanded={expanded}
           aria-controls={`${id}-content`}
-          onClick={() => setExpanded((value) => !value)}
+          onClick={() => {
+            if (controlledExpanded === undefined)
+              setInternalExpanded(!expanded);
+            onExpandedChange?.(!expanded);
+          }}
         >
           {title}
           <span className={styles.panel__icon}>

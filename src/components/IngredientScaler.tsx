@@ -10,20 +10,32 @@ import styles from "./IngredientScaler.module.scss";
 
 export const IngredientScaler = ({
   ingredients,
-  factor,
-  onChange,
+  selected,
+  quantity,
+  onReferenceChange,
+  onQuantityChange,
 }: {
   ingredients: IngredientData[];
-  factor: number;
-  onChange: (factor: number) => void;
+  selected: number | null;
+  quantity: number | null;
+  onReferenceChange: (id: number | null) => void;
+  onQuantityChange: (quantity: number) => void;
 }) => {
   const id = useId();
   const options = ingredients.filter(
     (ingredient) => ingredient.quantity !== null,
   );
-  const [selected, setSelected] = useState<number | null>(null);
-  const [amount, setAmount] = useState("");
-  const [error, setError] = useState("");
+  const [draft, setDraft] = useState<{
+    selected: number;
+    quantity: number | null;
+    value: string;
+    error: string;
+  } | null>(null);
+  const activeDraft =
+    draft?.selected === selected && draft?.quantity === quantity ? draft : null;
+  const amount =
+    activeDraft?.value ?? (quantity === null ? "" : String(quantity));
+  const error = activeDraft?.error ?? "";
   if (!options.length) return null;
   const selectedIngredient = ingredients.find(
     (ingredient) => ingredient.id === selected,
@@ -37,22 +49,10 @@ export const IngredientScaler = ({
         label="Ingrediente de referência"
         value={selected ?? ""}
         onChange={(event) => {
-          if (!event.target.value) {
-            setSelected(null);
-            setAmount("");
-            setError("");
-            onChange(1);
-            return;
-          }
-          const ingredientId = Number(event.target.value);
-          setSelected(ingredientId);
-          setAmount(
-            String(
-              ingredients.find((ingredient) => ingredient.id === ingredientId)!
-                .quantity! * factor,
-            ),
+          setDraft(null);
+          onReferenceChange(
+            event.target.value ? Number(event.target.value) : null,
           );
-          setError("");
         }}
       >
         <option value="">Selecione um ingrediente</option>
@@ -77,17 +77,27 @@ export const IngredientScaler = ({
             aria-invalid={!!error}
             aria-describedby={error ? `${id}-error` : undefined}
             onChange={(event) => {
-              setAmount(event.target.value);
+              const value = event.target.value;
+              const nextQuantity = event.target.valueAsNumber;
               try {
-                onChange(
-                  new IngredientScaling(ingredients).factorFor(
-                    selected,
-                    event.target.valueAsNumber,
-                  ),
+                new IngredientScaling(ingredients).factorFor(
+                  selected,
+                  nextQuantity,
                 );
-                setError("");
+                onQuantityChange(nextQuantity);
+                setDraft({
+                  selected,
+                  quantity: nextQuantity,
+                  value,
+                  error: "",
+                });
               } catch {
-                setError("Informe uma quantidade válida maior que zero.");
+                setDraft({
+                  selected,
+                  quantity,
+                  value,
+                  error: "Informe uma quantidade válida maior que zero.",
+                });
               }
             }}
           />
@@ -100,10 +110,8 @@ export const IngredientScaler = ({
             variant="secondary"
             size="small"
             onClick={() => {
-              onChange(1);
-              setSelected(null);
-              setAmount("");
-              setError("");
+              onReferenceChange(null);
+              setDraft(null);
             }}
           >
             Restaurar quantidades

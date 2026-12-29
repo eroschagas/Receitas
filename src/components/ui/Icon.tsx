@@ -15,6 +15,9 @@ import { CakeIcon } from "@phosphor-icons/react/dist/ssr/Cake";
 import { HamburgerIcon } from "@phosphor-icons/react/dist/ssr/Hamburger";
 import { CookingPotIcon } from "@phosphor-icons/react/dist/ssr/CookingPot";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
+import { CopyIcon } from "@phosphor-icons/react/dist/ssr/Copy";
+import { EraserIcon } from "@phosphor-icons/react/dist/ssr/Eraser";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import type { IconWeight } from "@phosphor-icons/react";
 import styles from "./Icon.module.scss";
 
@@ -36,6 +39,9 @@ const icons = {
   sandwich: HamburgerIcon,
   preparation: CookingPotIcon,
   caretDown: CaretDownIcon,
+  copy: CopyIcon,
+  eraser: EraserIcon,
+  check: CheckIcon,
 } as const;
 
 export type IconName = keyof typeof icons;

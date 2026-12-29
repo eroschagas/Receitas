@@ -10,6 +10,13 @@
   background: var(--olive-soft);
   -webkit-user-select: none;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
   h2 {
     font-family: var(--font-editorial);
     font-size: 29px;
@@ -23,6 +30,7 @@
     border-top: 1px solid var(--line-strong);
   }
   ul label {
+    -webkit-tap-highlight-color: transparent;
     display: flex;
     align-items: flex-start;
     gap: var(--space-3);
@@ -32,6 +40,7 @@
     cursor: pointer;
   }
   input[type="checkbox"] {
+    -webkit-tap-highlight-color: transparent;
     accent-color: var(--olive);
     width: 16px;
     height: 16px;

@@ -45,7 +45,10 @@ export const RecipeDetails = ({ recipe }: { recipe: Recipe }) => {
       {data.cuisine && <p>Culinária: {data.cuisine}</p>}
       {data.source && (
         <p>
-          Fonte: <a href={data.source.url}>{data.source.name}</a>
+          Fonte:{" "}
+          <a href={data.source.url} target="_blank" rel="noopener noreferrer">
+            {data.source.name}
+          </a>
         </p>
       )}
     </div>
