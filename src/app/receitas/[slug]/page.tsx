@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
-import { getRecipe } from "@/lib/recipes";
+import { getRecipe, getRecipes } from "@/lib/recipes";
 import { pageMetadata, recipeJsonLd } from "@/lib/seo";
 import { RecipeIntro } from "@/components/RecipeIntro";
-import { RecipeIngredients } from "@/components/RecipeIngredients";
-import { RecipeMethod } from "@/components/RecipeMethod";
+import { RecipePreparation } from "@/components/RecipePreparation";
 import { RecipeTips } from "@/components/RecipeTips";
 import { JsonLd } from "@/components/JsonLd";
 import { siteUrl, absoluteUrl } from "@/lib/config";
@@ -24,15 +23,27 @@ export async function generateMetadata({ params }: Props) {
 export default async function RecipePage({ params }: Props) {
   const recipe = await getRecipe((await params).slug);
   if (!recipe) notFound();
+  const recipes = await getRecipes();
+  const linkedRecipes = Object.fromEntries(
+    recipes
+      .filter((item) => item.data.slug !== recipe.data.slug)
+      .map((item) => [item.data.slug, item.data.title]),
+  );
   return (
     <>
       <RecipeIntro recipe={recipe} />
-      <div className={styles.recipe__preparation}>
-        <RecipeTips key={recipe.data.slug} tips={recipe.data.tips} />
-        <div className={styles.recipe__content}>
-          <RecipeIngredients ingredients={recipe.data.ingredients} />
-          <RecipeMethod steps={recipe.data.steps} />
-        </div>
+      <div
+        id="preparo-da-receita"
+        className={styles.recipe__preparation}
+        tabIndex={-1}
+      >
+        <RecipeTips key={`tips-${recipe.data.slug}`} tips={recipe.data.tips} />
+        <RecipePreparation
+          key={`preparation-${recipe.data.slug}`}
+          ingredients={recipe.ingredients}
+          linkedRecipes={linkedRecipes}
+          steps={recipe.data.steps}
+        />
       </div>
       <JsonLd data={recipeJsonLd(recipe)} />
       {siteUrl && (

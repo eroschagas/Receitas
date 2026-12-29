@@ -5,10 +5,10 @@ import { Icon } from "./ui/Icon";
 
 export const RecipeJumpToMethod = () => {
   const scrollToMethod = () => {
-    const method = document.getElementById("modo-de-preparo");
-    if (!method) return;
-    method.focus({ preventScroll: true });
-    method.scrollIntoView({ block: "start" });
+    const preparation = document.getElementById("preparo-da-receita");
+    if (!preparation) return;
+    preparation.focus({ preventScroll: true });
+    preparation.scrollIntoView({ block: "start" });
   };
 
   return (

@@ -21,6 +21,7 @@
     font-weight: 600;
     text-align: left;
     cursor: pointer;
+    transition: background 0.1s ease-out;
 
     &:hover {
       background: var(--focus-ring);
@@ -50,7 +51,8 @@
   }
 
   &__content {
-    padding: 0 24px 24px;
+    border-top: 1px solid var(--line);
+    padding: 8px 24px;
   }
 
   &--expanded &__body {

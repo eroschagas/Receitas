@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { absoluteUrl, isIndexable, siteName } from "./config";
 import type { Recipe } from "@/domain/recipe";
 import type { RecipePhoto } from "@/domain/recipe-images";
+import { Ingredient } from "@/domain/ingredient";
+import { RecipeInstructions } from "@/domain/RecipeInstructions";
 export const pageMetadata = (
   title: string,
   description: string,
@@ -85,12 +87,16 @@ export const recipeJsonLd = (recipe: Recipe, resolveUrl = absoluteUrl) => {
           },
         }
       : {}),
-    recipeIngredient: data.ingredients,
-    recipeInstructions: data.steps.map((step, index) => ({
-      "@type": "HowToStep",
-      name: step.title,
-      text: step.text,
-      url: resolveUrl(`${recipe.href}#passo-${index + 1}`),
-    })),
+    recipeIngredient: data.ingredients.map((ingredient) =>
+      new Ingredient(ingredient).format(),
+    ),
+    recipeInstructions: new RecipeInstructions(recipe.ingredients)
+      .renderSteps(data.steps)
+      .map((step, index) => ({
+        "@type": "HowToStep",
+        name: step.title,
+        text: step.text,
+        url: resolveUrl(`${recipe.href}#passo-${index + 1}`),
+      })),
   };
 };
