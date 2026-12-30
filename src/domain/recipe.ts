@@ -3,6 +3,11 @@ import { recipeCategories } from "./recipe-categories";
 import { Ingredient, ingredientSchema } from "./ingredient";
 import { RecipeInstructions } from "./RecipeInstructions";
 import {
+  RecipeFlavorSelection,
+  recipeFlavorSchema,
+  recipeStepSchema,
+} from "./RecipeFlavorSelection";
+import {
   httpsUrlSchema,
   recipeImagesSchema,
   RecipePhotos,
@@ -59,17 +64,25 @@ const createRecipeSchema = (allowLegacyQuantities = false) =>
         .array(ingredientSchema)
         .min(1)
         .describe(
-          "Objetos com IDs 1..N obrigatórios e únicos dentro da receita, na ordem da lista. Não usar strings.",
+          "Ingredientes da base compartilhada, com IDs 1..N. Continue a sequência em flavors, na ordem dos sabores, sem repetir IDs em toda a receita. Não usar strings.",
         ),
-      steps: z
-        .array(
-          z
-            .object({ title: z.string().min(2), text: z.string().min(10) })
-            .describe(
-              "Toda quantidade de ingrediente deve usar {{quantity:ID}}: inclui número e unidade automaticamente. Escreva 'Adicione {{quantity:2}} de shoyu', nunca '10 ml de shoyu'. O ID deve existir na própria receita e ter quantity numérica. Ingredientes quantity null ficam descritos sem token. Tempos, temperaturas e dimensões continuam literais. Não duplicar a unidade após o token.",
-            ),
+      steps: z.array(recipeStepSchema).min(1),
+      flavors: z
+        .array(recipeFlavorSchema)
+        .min(1)
+        .max(20)
+        .describe(
+          "Sabores opcionais, com IDs textuais únicos. O primeiro é o padrão quando não há seleção válida salva no cookie. Cada sabor contém somente seus ingredientes, etapas e dicas; não duplicar a base. IDs dos ingredientes continuam a sequência global da receita, incluindo os sabores anteriores.",
         )
-        .min(1),
+        .optional(),
+      flavorStepIndex: z
+        .number()
+        .int()
+        .nonnegative()
+        .describe(
+          "Obrigatório quando há flavors. Posição de inserção das etapas do sabor na lista base: 0 antes da primeira, 1 após a primeira; no máximo steps.length. A base não pode citar ingredientes específicos de sabores.",
+        )
+        .optional(),
       tips: z.array(z.string()).default([]),
       tags: z.array(z.string()).default([]),
       author: authorSchema
@@ -94,29 +107,76 @@ const createRecipeSchema = (allowLegacyQuantities = false) =>
         .optional(),
     })
     .superRefine((recipe, context) => {
-      recipe.ingredients.forEach((ingredient, index) => {
+      const groups = [
+        { ingredients: recipe.ingredients, path: ["ingredients"] },
+        ...(recipe.flavors ?? []).map((flavor, index) => ({
+          ingredients: flavor.ingredients,
+          path: ["flavors", index, "ingredients"],
+        })),
+      ];
+      const entries = groups.flatMap((group) =>
+        group.ingredients.map((ingredient, index) => ({
+          ingredient,
+          path: [...group.path, index, "id"],
+        })),
+      );
+      entries.forEach(({ ingredient, path }, index) => {
         if (ingredient.id !== index + 1)
           context.addIssue({
             code: "custom",
-            path: ["ingredients", index, "id"],
+            path,
             message:
               "IDs devem começar em 1 e seguir a ordem da lista, sem repetições nem lacunas.",
           });
       });
-      const instructions = new RecipeInstructions(recipe.ingredients);
-      recipe.steps.forEach((step, index) => {
-        (["title", "text"] as const).forEach((field) => {
-          instructions
-            .validate(step[field], allowLegacyQuantities)
-            .forEach((message) =>
-              context.addIssue({
-                code: "custom",
-                path: ["steps", index, field],
-                message,
-              }),
-            );
+      const validateSteps = (
+        ingredients: typeof recipe.ingredients,
+        steps: typeof recipe.steps,
+        path: (string | number)[],
+      ) => {
+        const instructions = new RecipeInstructions(ingredients);
+        steps.forEach((step, index) => {
+          (["title", "text"] as const).forEach((field) => {
+            instructions
+              .validate(step[field], allowLegacyQuantities)
+              .forEach((message) =>
+                context.addIssue({
+                  code: "custom",
+                  path: [...path, index, field],
+                  message,
+                }),
+              );
+          });
         });
+      };
+      validateSteps(recipe.ingredients, recipe.steps, ["steps"]);
+      const flavorIds = new Set<string>();
+      recipe.flavors?.forEach((flavor, index) => {
+        if (flavorIds.has(flavor.id))
+          context.addIssue({
+            code: "custom",
+            path: ["flavors", index, "id"],
+            message: "Cada sabor deve ter um ID textual único na receita.",
+          });
+        flavorIds.add(flavor.id);
+        validateSteps(
+          [...recipe.ingredients, ...flavor.ingredients],
+          flavor.steps,
+          ["flavors", index, "steps"],
+        );
       });
+      if (
+        (recipe.flavors &&
+          (recipe.flavorStepIndex === undefined ||
+            recipe.flavorStepIndex > recipe.steps.length)) ||
+        (!recipe.flavors && recipe.flavorStepIndex !== undefined)
+      )
+        context.addIssue({
+          code: "custom",
+          path: ["flavorStepIndex"],
+          message:
+            "Use flavorStepIndex apenas com flavors, entre 0 e o tamanho de steps.",
+        });
       if (!recipe.image && !recipe.images)
         context.addIssue({
           code: "custom",
@@ -147,7 +207,10 @@ export class Recipe {
   readonly data: RecipeData;
   readonly photos: RecipePhotos;
   get ingredients() {
-    return this.data.ingredients;
+    return this.selectFlavor().ingredients;
+  }
+  selectFlavor(flavorId?: string) {
+    return new RecipeFlavorSelection(this.data, flavorId);
   }
   constructor(input: unknown) {
     const normalized = Recipe.normalizeLegacyInput(input);
@@ -160,6 +223,7 @@ export class Recipe {
     if (
       !input ||
       typeof input !== "object" ||
+      "flavors" in input ||
       !("ingredients" in input) ||
       !Array.isArray(input.ingredients)
     )
@@ -230,9 +294,11 @@ export class Recipe {
         this.data.title,
         this.data.description,
         ...this.data.tags,
-        ...this.data.ingredients.map((ingredient) =>
-          new Ingredient(ingredient).format(),
-        ),
+        ...(this.data.flavors ?? []).map((flavor) => flavor.name),
+        ...[
+          ...this.data.ingredients,
+          ...(this.data.flavors ?? []).flatMap((flavor) => flavor.ingredients),
+        ].map((ingredient) => new Ingredient(ingredient).format()),
       ].join(" "),
     ).includes(normalize(query.trim()));
   }

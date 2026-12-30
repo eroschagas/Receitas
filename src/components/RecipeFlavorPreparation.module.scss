@@ -1,0 +1,19 @@
+.flavors {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__selector,
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  &__selector h2 {
+    font-family: var(--font-editorial);
+    font-size: 28px;
+    font-weight: 400;
+  }
+}

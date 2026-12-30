@@ -1,5 +1,7 @@
 # Ingredientes e quantidades proporcionais
 
+Para receitas com sabores, leia também [Receitas com sabores](sabores.md). Os IDs são globais: primeiro a base, depois cada sabor na ordem de `flavors`, sem repetir ou reiniciar a sequência. Os tokens de cada sabor podem apontar para a base ou para seus próprios ingredientes.
+
 Novas receitas devem cadastrar `ingredients` como objetos com `id` obrigatório. Os IDs são locais a cada receita: use 1, 2, 3... na ordem da lista, sem repetir nem pular números. Duas receitas diferentes podem começar no ID 1. O schema de publicação recusa ingredientes sem ID, IDs repetidos, fora de ordem ou com lacunas.
 
 ```json

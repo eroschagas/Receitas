@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { RecipeProgress } from "@/domain/RecipeProgress";
+import { RecipeFlavorSelection } from "@/domain/RecipeFlavorSelection";
 import { getRecipe, getRecipes } from "@/lib/recipes";
 import { pageMetadata, recipeJsonLd } from "@/lib/seo";
 import { RecipeIntro } from "@/components/RecipeIntro";
-import { RecipePreparation } from "@/components/RecipePreparation";
+import { RecipeFlavorPreparation } from "@/components/RecipeFlavorPreparation";
 import { JsonLd } from "@/components/JsonLd";
 import { siteUrl, absoluteUrl } from "@/lib/config";
 import styles from "./page.module.scss";
@@ -26,10 +27,30 @@ export default async function RecipePage({ params }: Props) {
   if (!recipe) notFound();
   const recipes = await getRecipes();
   const cookieStore = await cookies();
-  const progress = RecipeProgress.fromCookie(
+  const selection = RecipeFlavorSelection.fromCookie(
+    recipe.data,
+    cookieStore.get(RecipeFlavorSelection.cookieName(recipe.data.slug))?.value,
+  );
+  const initialFlavorId = selection.flavor?.id;
+  const initialProgress = Object.fromEntries(
+    (recipe.data.flavors ?? [{ id: "" }]).map(({ id }) => {
+      const selection = recipe.selectFlavor(id);
+      return [
+        id,
+        RecipeProgress.fromCookie(
+          recipe.data.slug,
+          selection.ingredients,
+          cookieStore.get(
+            RecipeProgress.cookieName(recipe.data.slug, id || undefined),
+          )?.value,
+        ).data,
+      ];
+    }),
+  );
+  const progress = new RecipeProgress(
     recipe.data.slug,
-    recipe.ingredients,
-    cookieStore.get(RecipeProgress.cookieName(recipe.data.slug))?.value,
+    selection.ingredients,
+    initialProgress[initialFlavorId ?? ""],
   );
   const linkedRecipes = Object.fromEntries(
     recipes
@@ -44,17 +65,20 @@ export default async function RecipePage({ params }: Props) {
         className={styles.recipe__preparation}
         tabIndex={-1}
       >
-        <RecipePreparation
+        <RecipeFlavorPreparation
           key={`preparation-${recipe.data.slug}`}
-          ingredients={recipe.ingredients}
+          recipe={recipe.data}
           linkedRecipes={linkedRecipes}
-          steps={recipe.data.steps}
-          recipeSlug={recipe.data.slug}
-          initialProgress={progress.data}
-          tips={recipe.data.tips}
+          initialProgress={initialProgress}
+          initialFlavorId={initialFlavorId}
+          structuredData={recipeJsonLd(
+            recipe,
+            absoluteUrl,
+            progress.factor,
+            initialFlavorId,
+          )}
         />
       </div>
-      <JsonLd data={recipeJsonLd(recipe, absoluteUrl, progress.factor)} />
       {siteUrl && (
         <JsonLd
           data={{

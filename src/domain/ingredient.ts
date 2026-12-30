@@ -6,7 +6,7 @@ export const ingredientSchema = z.object({
     .int()
     .positive()
     .describe(
-      "ID obrigatório, único dentro desta receita. Use 1, 2, 3... na ordem da lista, sem lacunas. Etapas referenciam este ID, nunca a posição ou o nome.",
+      "ID obrigatório, único dentro da receita inteira, incluindo base e todos os sabores. Use 1, 2, 3... primeiro na base, depois em cada sabor na ordem de flavors, sem lacunas. Etapas referenciam o ID, nunca a posição ou o nome.",
     ),
   name: z.string().trim().min(2),
   quantity: z

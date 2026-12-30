@@ -39,8 +39,10 @@ export const recipeJsonLd = (
   recipe: Recipe,
   resolveUrl = absoluteUrl,
   factor = 1,
+  flavorId?: string,
 ) => {
   const data = recipe.data;
+  const selection = recipe.selectFlavor(flavorId);
   const url = resolveUrl(recipe.href);
   return {
     "@context": "https://schema.org",
@@ -91,11 +93,11 @@ export const recipeJsonLd = (
           },
         }
       : {}),
-    recipeIngredient: data.ingredients.map((ingredient) =>
+    recipeIngredient: selection.ingredients.map((ingredient) =>
       new Ingredient(ingredient).format(factor),
     ),
-    recipeInstructions: new RecipeInstructions(recipe.ingredients)
-      .renderSteps(data.steps, factor)
+    recipeInstructions: new RecipeInstructions(selection.ingredients)
+      .renderSteps(selection.steps, factor)
       .map((step, index) => ({
         "@type": "HowToStep",
         name: step.title,

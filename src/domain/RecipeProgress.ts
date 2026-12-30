@@ -82,8 +82,8 @@ export class RecipeProgress {
     this.factor = factor;
   }
 
-  static cookieName(recipeSlug: string) {
-    return `recipe_progress_${recipeSlug}`;
+  static cookieName(recipeSlug: string, flavorId?: string) {
+    return `recipe_progress_${recipeSlug}${flavorId ? `_${flavorId}` : ""}`;
   }
 
   static fromCookie(

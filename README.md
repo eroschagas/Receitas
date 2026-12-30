@@ -82,6 +82,8 @@ Antes de liberar indexação: revise receitas e fotos, configure o domínio, ver
 
 ## Arquitetura
 
+Receitas podem compartilhar uma base e ter [sabores](docs/sabores.md) em `flavors`. As abas alteram o recheio, ingredientes e instruções; a seleção é salva em cookie por receita e restaurada no SSR. Sem seleção válida, o primeiro sabor é o padrão. `RecipeFlavorSelection` compõe o conteúdo sem duplicação e o progresso fica separado por sabor. Os dados estruturados acompanham o sabor ativo e a proporção; busca e autocomplete consideram todos os sabores.
+
 Páginas e layout compõem componentes. Cada seção possui estilos locais SCSS com BEM e responsividade; `src/assets/main.scss` contém tokens, reset e controles compartilhados. `Recipe` encapsula validação, tempo total, URL e busca. `RecipeRepository` recebe `RemoteRecipeSource` por interface; não há implementação local. A lógica de domínio e o acesso a dados ficam fora dos componentes de apresentação.
 
 Consulte [ingredientes proporcionais e receitas vinculadas](docs/ingredientes-proporcionais.md) para o contrato e exemplos. Ingredientes novos exigem IDs sequenciais a partir de 1; quantidades nas etapas usam `{{quantity:ID}}` e são atualizadas junto com a lista. O validador rejeita IDs repetidos, referências inexistentes e tokens ligados a ingredientes com `quantity: null`.

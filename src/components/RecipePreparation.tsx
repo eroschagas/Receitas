@@ -14,6 +14,8 @@ import {
 import { RecipeIngredients } from "./RecipeIngredients";
 import { RecipeMethod } from "./RecipeMethod";
 import { RecipeTips } from "./RecipeTips";
+import { RecipePreparationStructuredData } from "./RecipePreparationStructuredData";
+import type { recipeJsonLd } from "@/lib/seo";
 import styles from "./RecipePreparation.module.scss";
 
 export const RecipePreparation = ({
@@ -23,6 +25,9 @@ export const RecipePreparation = ({
   recipeSlug,
   initialProgress,
   tips,
+  flavorId,
+  ingredientGroups,
+  structuredData,
 }: {
   ingredients: IngredientData[];
   steps: RecipeStep[];
@@ -30,6 +35,9 @@ export const RecipePreparation = ({
   recipeSlug: string;
   initialProgress: RecipeProgressData;
   tips: string[];
+  flavorId?: string;
+  ingredientGroups?: { name: string; ingredients: IngredientData[] }[];
+  structuredData: ReturnType<typeof recipeJsonLd>;
 }) => {
   const [progress, setProgress] = useState(initialProgress);
   const progressRef = useRef(initialProgress);
@@ -40,7 +48,7 @@ export const RecipePreparation = ({
     const restored = RecipeProgress.fromCookie(
       recipeSlug,
       ingredients,
-      new RecipeProgressCookie(recipeSlug).read(),
+      new RecipeProgressCookie(recipeSlug, flavorId).read(),
     );
     progressRef.current = restored.data;
     setProgress((previous) =>
@@ -48,7 +56,7 @@ export const RecipePreparation = ({
         ? previous
         : restored.data,
     );
-  }, [recipeSlug, ingredients]);
+  }, [recipeSlug, ingredients, flavorId]);
 
   const updateProgress = (
     update: (current: RecipeProgress) => RecipeProgress,
@@ -58,7 +66,7 @@ export const RecipePreparation = ({
     );
     progressRef.current = next.data;
     setProgress(next.data);
-    new RecipeProgressCookie(recipeSlug).save(next);
+    new RecipeProgressCookie(recipeSlug, flavorId).save(next);
   };
   const renderedSteps = new RecipeInstructions(ingredients).renderSteps(
     steps,
@@ -76,6 +84,7 @@ export const RecipePreparation = ({
       <div className={styles.preparation}>
         <RecipeIngredients
           ingredients={ingredients}
+          groups={ingredientGroups}
           linkedRecipes={linkedRecipes}
           factor={current.factor}
           progress={current.data}
@@ -92,6 +101,12 @@ export const RecipePreparation = ({
         />
         <RecipeMethod steps={renderedSteps} />
       </div>
+      <RecipePreparationStructuredData
+        data={structuredData}
+        ingredients={ingredients}
+        steps={renderedSteps}
+        factor={current.factor}
+      />
     </>
   );
 };

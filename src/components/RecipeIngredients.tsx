@@ -14,6 +14,7 @@ export const RecipeIngredients = ({
   onClearChecked,
   onReferenceChange,
   onQuantityChange,
+  groups,
 }: {
   ingredients: IngredientData[];
   linkedRecipes?: Record<string, string>;
@@ -23,6 +24,7 @@ export const RecipeIngredients = ({
   onClearChecked: () => void;
   onReferenceChange: (id: number | null) => void;
   onQuantityChange: (quantity: number) => void;
+  groups?: { name: string; ingredients: IngredientData[] }[];
 }) => {
   return (
     <section className={styles.ingredients}>
@@ -42,36 +44,42 @@ export const RecipeIngredients = ({
         onReferenceChange={onReferenceChange}
         onQuantityChange={onQuantityChange}
       />
-      <ul>
-        {ingredients.map((ingredient) => (
-          <li key={ingredient.id}>
-            <label
-              className={
-                progress.checkedIds.includes(ingredient.id)
-                  ? styles["ingredients__item--checked"]
-                  : ""
-              }
-            >
-              <input
-                type="checkbox"
-                checked={progress.checkedIds.includes(ingredient.id)}
-                onChange={(event) =>
-                  onCheckedChange(ingredient.id, event.target.checked)
-                }
-              />
-              <span>{new Ingredient(ingredient).format(factor)}</span>
-            </label>
-            {ingredient.recipeSlug && linkedRecipes[ingredient.recipeSlug] && (
-              <Link
-                className={styles.ingredients__recipe}
-                href={`/receitas/${ingredient.recipeSlug}`}
-              >
-                Ver receita: {linkedRecipes[ingredient.recipeSlug]}
-              </Link>
-            )}
-          </li>
-        ))}
-      </ul>
+      {(groups ?? [{ name: "", ingredients }]).map((group) => (
+        <div className={styles.ingredients__group} key={group.name}>
+          {group.name && <h3>{group.name}</h3>}
+          <ul>
+            {group.ingredients.map((ingredient) => (
+              <li key={ingredient.id}>
+                <label
+                  className={
+                    progress.checkedIds.includes(ingredient.id)
+                      ? styles["ingredients__item--checked"]
+                      : ""
+                  }
+                >
+                  <input
+                    type="checkbox"
+                    checked={progress.checkedIds.includes(ingredient.id)}
+                    onChange={(event) =>
+                      onCheckedChange(ingredient.id, event.target.checked)
+                    }
+                  />
+                  <span>{new Ingredient(ingredient).format(factor)}</span>
+                </label>
+                {ingredient.recipeSlug &&
+                  linkedRecipes[ingredient.recipeSlug] && (
+                    <Link
+                      className={styles.ingredients__recipe}
+                      href={`/receitas/${ingredient.recipeSlug}`}
+                    >
+                      Ver receita: {linkedRecipes[ingredient.recipeSlug]}
+                    </Link>
+                  )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 };
