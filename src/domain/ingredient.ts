@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { IngredientUnit } from "./IngredientUnit";
 
 export const ingredientSchema = z.object({
   id: z
@@ -53,17 +54,24 @@ export class Ingredient {
   }
   quantityText(factor = 1) {
     const { quantity, unit } = this.data;
-    return quantity === null
-      ? ""
-      : `${numberFormat.format(quantity * factor)}${unit ? ` ${unit}` : ""}`;
+    if (quantity === null) return "";
+    const amount = quantity * factor;
+    const unitText = unit ? new IngredientUnit(unit).format(amount) : "";
+    return `${numberFormat.format(amount)}${unitText ? ` ${unitText}` : ""}`;
+  }
+  nameText(factor = 1) {
+    const { name, quantity, unit } = this.data;
+    return quantity !== null && unit === null && /^kanis?(?:\s|$)/i.test(name)
+      ? new IngredientUnit(name).format(quantity * factor)
+      : name;
   }
   format(factor = 1) {
-    const { name, quantity, unit, note } = this.data;
+    const { quantity, unit, note } = this.data;
     const amount =
       quantity === null
         ? ""
-        : `${numberFormat.format(quantity * factor)}${unit ? ` ${unit} de` : ""} `;
-    return `${amount}${name}${note ? ` (${note})` : ""}`;
+        : `${this.quantityText(factor)}${unit ? " de" : ""} `;
+    return `${amount}${this.nameText(factor)}${note ? ` (${note})` : ""}`;
   }
 }
 

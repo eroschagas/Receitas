@@ -68,12 +68,23 @@ export class RecipeInstructions {
   render(text: string, factor = 1): string {
     const errors = this.validate(text, true);
     if (errors.length) throw new Error(errors.join(" "));
-    return text.replace(/\{\{quantity:([1-9]\d*)\}\}/g, (_, id: string) => {
-      const ingredient = this.ingredients.find(
-        (item) => item.id === Number(id),
-      )!;
-      return new Ingredient(ingredient).quantityText(factor);
-    });
+    return text.replace(
+      /\{\{quantity:([1-9]\d*)\}\}(\s+kanis?\b)?/gi,
+      (_, id: string, followingName = "") => {
+        const data = this.ingredients.find((item) => item.id === Number(id))!;
+        const ingredient = new Ingredient(data);
+        const suffix =
+          followingName &&
+          data.unit === null &&
+          /^kanis?(?:\s|$)/i.test(data.name)
+            ? followingName.replace(
+                /kanis?/i,
+                ingredient.nameText(factor).split(/\s+/, 1)[0],
+              )
+            : followingName;
+        return ingredient.quantityText(factor) + suffix;
+      },
+    );
   }
 
   renderSteps(steps: RecipeStep[], factor = 1): RecipeStep[] {

@@ -43,8 +43,11 @@ Novas receitas devem cadastrar `ingredients` como objetos com `id` obrigatório.
 - `name`: nome do ingrediente, sem a quantidade.
 - `quantity`: número positivo, incluindo frações em decimal (`0.5` para meia unidade), ou `null` quando não existe quantidade determinada. Nunca inventar uma quantidade para ingredientes a gosto.
 - `unit`: unidade original, como `g`, `kg`, `ml`, `l`, `colher de sopa` ou `pitada`; `null` para unidades contadas pelo nome, como ovos e cebolas. O cálculo não converte unidades.
+
 - `note`: observação opcional, como `a gosto`, `até cobrir`, `opcional` ou `para o molho`.
 - `recipeSlug`: referência opcional a outro preparo já cadastrado no índice. Use apenas o slug, sem URL. O site mostra o link somente quando a receita existe e não aponta para a própria receita atual. Não vincule ingredientes a preparos diferentes apenas por semelhança no nome.
+
+Na exibição, unidades culinárias reconhecidas mudam para o plural quando a quantidade calculada é maior que 1: `1 folha`, `2 folhas`, `1 colher de sopa`, `2 colheres de sopa`. Uma unidade cadastrada no plural também volta ao singular ao reduzir a quantidade. Abreviações como `g`, `kg` e `ml` e unidades desconhecidas são preservadas. Essa formatação vale para ingredientes, instruções, cópia e JSON-LD; o JSON original não é alterado.
 
 O usuário escolhe um ingrediente com quantidade definida e informa a nova quantidade na mesma unidade. A proporção é `nova quantidade / quantidade original`, aplicada a todos os ingredientes numéricos. Valores `null` permanecem inalterados e não aparecem no seletor de referência. Trocar o ingrediente de referência mantém a proporção atual; restaurar volta aos valores originais. A exibição usa até seis algarismos significativos; o cálculo mantém os valores originais, sem arredondamento acumulado. Ovos podem resultar em frações: o site não arredonda automaticamente para unidades inteiras.
 

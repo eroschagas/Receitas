@@ -8,6 +8,130 @@ import {
 import { Recipe } from "../src/domain/recipe";
 import { recipeJsonLd } from "../src/lib/seo";
 import { recipeFixture } from "./fixtures/recipe";
+import { RecipeInstructions } from "../src/domain/RecipeInstructions";
+
+test("flexiona kani e kanis no nome, nas etapas e nos dados estruturados", () => {
+  ["kani", "kanis"].forEach((name) => {
+    const ingredient = new Ingredient({ name, quantity: 5, unit: null });
+    assert.equal(ingredient.format(), "5 kanis");
+    assert.equal(ingredient.format(0.2), "1 kani");
+    assert.equal(ingredient.format(0.4), "2 kanis");
+    assert.equal(ingredient.format(0.1), "0,5 kani");
+    assert.equal(ingredient.data.name, name);
+  });
+  const ingredients = [{ id: 1, name: "kanis", quantity: 5, unit: null }];
+  const steps = [
+    {
+      title: "Prepare o recheio",
+      text: "Desfie {{quantity:1}} kanis e corte os fios em quatro partes.",
+    },
+  ];
+  const recipe = new Recipe({ ...recipeFixture, ingredients, steps });
+  const singular = recipeJsonLd(recipe, undefined, 0.2);
+  assert.deepEqual(singular.recipeIngredient, ["1 kani"]);
+  assert.equal(
+    singular.recipeInstructions[0].text,
+    "Desfie 1 kani e corte os fios em quatro partes.",
+  );
+  assert.equal(
+    new RecipeInstructions(ingredients).renderSteps(steps, 0.4)[0].text,
+    "Desfie 2 kanis e corte os fios em quatro partes.",
+  );
+  assert.equal(
+    new Ingredient({
+      name: "kani",
+      quantity: null,
+      unit: null,
+      note: "a gosto",
+    }).format(2),
+    "kani (a gosto)",
+  );
+  assert.equal(
+    new Ingredient({ name: "kani", quantity: 100, unit: "g" }).format(2),
+    "200 g de kani",
+  );
+});
+
+test("ajusta singular e plural das unidades conforme a quantidade proporcional", () => {
+  const nori = new Ingredient({
+    name: "alga nori",
+    quantity: 1,
+    unit: "folha",
+  });
+  assert.equal(nori.format(), "1 folha de alga nori");
+  assert.equal(nori.format(2), "2 folhas de alga nori");
+  assert.equal(nori.format(0.5), "0,5 folha de alga nori");
+  assert.equal(nori.format(1.5), "1,5 folhas de alga nori");
+  assert.equal(nori.quantityText(2), "2 folhas");
+  assert.equal(nori.data.unit, "folha");
+
+  [
+    ["lata", "latas"],
+    ["colher de sopa", "colheres de sopa"],
+    ["colheres de chá", "colheres de chá"],
+    ["xícara", "xícaras"],
+    ["porção", "porções"],
+    ["Folha", "Folhas"],
+  ].forEach(([unit, expected]) => {
+    const ingredient = new Ingredient({
+      name: "ingrediente",
+      quantity: 1,
+      unit,
+    });
+    assert.equal(ingredient.quantityText(2), `2 ${expected}`);
+  });
+  assert.equal(
+    new Ingredient({
+      name: "azeite",
+      quantity: 2,
+      unit: "colheres de sopa",
+    }).format(0.5),
+    "1 colher de sopa de azeite",
+  );
+});
+
+test("preserva abreviações, unidades desconhecidas e ingredientes sem quantidade", () => {
+  ["g", "kg", "ml", "L", "medida especial"].forEach((unit) => {
+    assert.equal(
+      new Ingredient({ name: "ingrediente", quantity: 1, unit }).quantityText(
+        2,
+      ),
+      `2 ${unit}`,
+    );
+  });
+  assert.equal(
+    new Ingredient({
+      name: "água",
+      quantity: null,
+      unit: "colher",
+      note: "até cobrir",
+    }).format(2),
+    "água (até cobrir)",
+  );
+});
+
+test("instruções e JSON-LD usam o mesmo plural da lista de ingredientes", () => {
+  const ingredients = [
+    { id: 1, name: "alga nori", quantity: 1, unit: "folha" },
+  ];
+  const steps = [
+    {
+      title: "Prepare a alga",
+      text: "Corte {{quantity:1}} de alga nori em tiras.",
+    },
+  ];
+  assert.equal(
+    new RecipeInstructions(ingredients).renderSteps(steps, 2)[0].text,
+    "Corte 2 folhas de alga nori em tiras.",
+  );
+  const recipe = new Recipe({ ...recipeFixture, ingredients, steps });
+  const structuredData = recipeJsonLd(recipe, undefined, 2);
+  assert.deepEqual(structuredData.recipeIngredient, ["2 folhas de alga nori"]);
+  assert.equal(
+    structuredData.recipeInstructions[0].text,
+    "Corte 2 folhas de alga nori em tiras.",
+  );
+});
 
 const ingredients = [
   { name: "farinha de trigo", quantity: 400, unit: "g" },
